@@ -40,10 +40,9 @@
   color: var(--text-primary);
   flex-shrink: 0;
 }
-.brand-logo svg {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
+.brand-logo img {
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
 }
 .brand-logo-text {
@@ -66,6 +65,13 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   margin-top: 2px;
+}
+
+/* Narrow phones: drop the tagline so the menu button stays on screen */
+@media (max-width: 380px) {
+  .site-header .brand-tag {
+    display: none;
+  }
 }
 
 .nav-menu {
