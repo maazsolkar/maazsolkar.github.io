@@ -32,6 +32,7 @@
   .site-footer,
   .hero-ctas,
   .hero-glow,
+  .status-indicator,
   .project-actions {
     display: none !important;
   }

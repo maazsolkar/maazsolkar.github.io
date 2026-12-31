@@ -70,13 +70,13 @@
     const cleanName = encodeURIComponent(name);
     const cleanRole = encodeURIComponent(role);
     const cleanBody = encodeURIComponent(`Hello Maaz,\n\nName / Organization: ${name}\nInquiry Type: ${role}\nSender Email: ${email}\n\nMessage:\n${message}\n\n---\nSent via https://maazsolkar.github.io`);
-    const mailtoUri = `mailto:contact.maazsolkar@gmail.com?subject=${encodeURIComponent(`[https://maazsolkar.github.io] ${role} from ${name}`)}&body=${cleanBody}`;
+    const mailtoUri = `mailto:solkarmaaz9@gmail.com?subject=${encodeURIComponent(`[https://maazsolkar.github.io] ${role} from ${name}`)}&body=${cleanBody}`;
 
     setTimeout(() => {
       // Trigger client default mail client
       window.location.href = mailtoUri;
 
-      window.showToast('Opening your email client to send to contact.maazsolkar@gmail.com!', 'success');
+      window.showToast('Opening your email client to send to solkarmaaz9@gmail.com!', 'success');
 
       if (submitBtn) {
         submitBtn.disabled = false;
@@ -91,7 +91,7 @@
         confirmBox.style.cssText = 'margin-top: 20px; padding: 16px; background: var(--color-success-light); border: 1px solid var(--color-success); border-radius: var(--radius-md); font-size: 0.92rem; color: var(--color-success);';
         contactForm.appendChild(confirmBox);
       }
-      confirmBox.innerHTML = `<strong>Thank you, ${sanitize(name)}!</strong><br>Your message was prepared for <strong>contact.maazsolkar@gmail.com</strong>. If your email application did not launch automatically, you can directly email <a href="mailto:contact.maazsolkar@gmail.com" style="text-decoration: underline; font-weight: bold; color: inherit;">contact.maazsolkar@gmail.com</a>.`;
+      confirmBox.innerHTML = `<strong>Thank you, ${sanitize(name)}!</strong><br>Your message was prepared for <strong>solkarmaaz9@gmail.com</strong>. If your email application did not launch automatically, you can directly email <a href="mailto:solkarmaaz9@gmail.com" style="text-decoration: underline; font-weight: bold; color: inherit;">solkarmaaz9@gmail.com</a>.`;
     }, 400);
   });
 

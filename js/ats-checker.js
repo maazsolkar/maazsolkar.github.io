@@ -8,111 +8,81 @@
 
   // Core Cloud & Infrastructure Keywords from Maaz Solkar's Profile
   const PROFILE_KEYWORDS = [
-    { name: 'AWS', regex: /\b(aws|amazon web services)\b/i, category: 'Cloud' },
-    { name: 'EC2', regex: /\bec2\b/i, category: 'Cloud' },
-    { name: 'S3', regex: /\bs3\b/i, category: 'Cloud' },
-    { name: 'VPC', regex: /\bvpc\b/i, category: 'Cloud' },
-    { name: 'IAM', regex: /\biam\b/i, category: 'Cloud' },
-    { name: 'CloudWatch', regex: /\bcloudwatch\b/i, category: 'Cloud' },
-    { name: 'Azure', regex: /\b(azure|az-900)\b/i, category: 'Cloud' },
-    { name: 'Google Cloud (GCP)', regex: /\b(gcp|google cloud|cloud functions|bigquery)\b/i, category: 'Cloud' },
-    { name: 'Junior Cloud Engineer', regex: /\b(junior cloud engineer|cloud engineer)\b/i, category: 'Role' },
-    { name: 'Cloud Support Engineer L1', regex: /\b(cloud support engineer|cloud support|l1 support)\b/i, category: 'Role' },
-    { name: 'IT & Cloud Administrator', regex: /\b(it & cloud administrator|cloud administrator|system administrator|sysadmin)\b/i, category: 'Role' },
-    { name: 'Junior Cloud Operations Engineer', regex: /\b(cloud operations|junior cloud operations)\b/i, category: 'Role' },
-    { name: 'Junior System Administrator', regex: /\b(system administrator|junior system administrator|sysadmin)\b/i, category: 'Role' },
-    { name: 'Linux', regex: /\b(linux|ubuntu|debian|bash|shell)\b/i, category: 'Systems' },
-    { name: 'Active Directory', regex: /\b(active directory|ad ds|gpo|group policy|domain join)\b/i, category: 'Identity' },
-    { name: 'Windows Server', regex: /\b(windows server|windows 10|windows 11)\b/i, category: 'Systems' },
-    { name: 'Docker', regex: /\b(docker|containers|docker compose)\b/i, category: 'DevOps' },
-    { name: 'Python', regex: /\bpython\b/i, category: 'Scripting' },
-    { name: 'Networking', regex: /\b(networking|tcp\/ip|dns|dhcp|static ip)\b/i, category: 'Network' },
-    { name: 'VPN', regex: /\bvpn\b/i, category: 'Network' },
-    { name: 'Firewall', regex: /\bfirewall\b/i, category: 'Security' },
+    { name: 'AWS', regex: /\b(aws|amazon web services|ec2|s3|vpc|iam|rds|cloudwatch)\b/i, category: 'Cloud' },
+    { name: 'Azure (AZ-900)', regex: /\b(azure|az-900|vnets|azure policy|zero trust)\b/i, category: 'Cloud' },
+    { name: 'Google Cloud (GCP)', regex: /\b(gcp|google cloud|cloud functions|bigquery|cloud logging|google workspace)\b/i, category: 'Cloud' },
+    { name: 'Cloud Migration', regex: /\b(migration|cutover|sync|bidirectional)\b/i, category: 'Cloud' },
+    { name: 'Cloud Support Engineer', regex: /\b(cloud support engineer|cloud support)\b/i, category: 'Role' },
+    { name: 'Cloud Operations', regex: /\b(cloud operations|cloud ops)\b/i, category: 'Role' },
+    { name: 'System Administrator', regex: /\b(system administrator|sysadmin|systems? (&|and) infrastructure)\b/i, category: 'Role' },
+    { name: 'Active Directory & GPO', regex: /\b(active directory|ad ds|gpo|group policy|domain join|kerberos)\b/i, category: 'Identity' },
+    { name: 'Microsoft Entra ID & Intune', regex: /\b(entra id|intune|hardening|compliance|microsoft 365|m365)\b/i, category: 'Endpoint' },
+    { name: 'CrowdStrike Falcon (EDR)', regex: /\b(crowdstrike|edr|endpoint security)\b/i, category: 'Security' },
+    { name: 'Zscaler (ZIA/ZPA)', regex: /\b(zscaler|zia|zpa|client connector)\b/i, category: 'Network' },
+    { name: 'Accops HySecure (ZTNA)', regex: /\b(accops|hysecure|ztna)\b/i, category: 'Network' },
+    { name: 'Linux & systemd', regex: /\b(linux|ubuntu|debian|systemd|ssh|journalctl)\b/i, category: 'Systems' },
+    { name: 'VMware & Virtualization', regex: /\b(vmware|virtualization|multi-vm|snapshot)\b/i, category: 'Systems' },
+    { name: 'Windows Server & OS', regex: /\b(windows server|windows 10|windows 11)\b/i, category: 'Systems' },
+    { name: 'TCP/IP, DNS & VPN', regex: /\b(tcp\/ip|dns|vpn|lan|wi-fi|static ip|networking)\b/i, category: 'Network' },
     { name: 'ServiceNow', regex: /\bservicenow\b/i, category: 'ITSM' },
-    { name: 'SLA Management', regex: /\b(sla|service level agreement|incident management)\b/i, category: 'ITSM' },
-    { name: 'L2 Support', regex: /\b(l2|tier 2|desktop support|troubleshooting)\b/i, category: 'Support' },
-    { name: 'Microsoft 365', regex: /\b(microsoft 365|office 365|m365|intune|entra id)\b/i, category: 'Productivity' }
+    { name: 'SapphireIMS', regex: /\bsapphireims\b/i, category: 'ITSM' },
+    { name: 'ManageEngine & Quick Assist', regex: /\b(manageengine|quick assist|remote support)\b/i, category: 'ITSM' },
+    { name: 'SLA & RCA', regex: /\b(sla|incident|patch|rca|root[- ]cause)\b/i, category: 'Operations' },
+    { name: 'PowerShell & Bash', regex: /\b(powershell|bash|shell)\b/i, category: 'Scripting' },
+    { name: 'Python, Git & REST APIs', regex: /\b(python|git|hooks|rest api)\b/i, category: 'Scripting' }
   ];
 
   // Plain Text Version of the ATS Resume
   const ATS_PLAIN_TEXT_RESUME = `MAAZ SOLKAR
-Location: Mumbai, India
-Email: contact.maazsolkar@gmail.com
-Web: https://maazsolkar.github.io
-LinkedIn: https://linkedin.com/in/maaz-solkar
-
-TARGET ROLES:
-Junior Cloud Engineer | Cloud Support Engineer L1 | IT & Cloud Administrator | Junior Cloud Operations Engineer | Junior System Administrator
+CLOUD SUPPORT ENGINEER | CLOUD OPERATIONS ENGINEER | SYSTEMS & INFRASTRUCTURE ADMINISTRATOR
+Pune, India (Open to Mumbai, Hyderabad & Remote) | +91 8007694048 | solkarmaaz9@gmail.com | maazsolkar.github.io | linkedin.com/in/maaz-solkar
 
 PROFESSIONAL SUMMARY:
-Infrastructure Operations and Cloud Support professional with 3+ years of enterprise experience supporting 100+ enterprise users, maintaining 95%+ SLA compliance in ServiceNow, managing Active Directory identity lifecycles, and monitoring critical infrastructure availability. Certified in Microsoft Azure Fundamentals (AZ-900) with extensive hands-on training in AWS Solutions Architect - Associate architectural patterns, intermediate Linux systems administration, Docker containerization, and Python-driven serverless data pipelines (Google Cloud Functions & BigQuery). Proven history of analytical troubleshooting, cross-functional escalation coordination with Security and SysAdmin teams, and Standard Operating Procedure (SOP) rigor. Targeting entry-level roles: Junior Cloud Engineer, Cloud Support Engineer L1, IT & Cloud Administrator, Junior Cloud Operations Engineer, and Junior System Administrator.
+Microsoft Azure Fundamentals (AZ-900) certified IT infrastructure support professional with 3+ years of enterprise experience administering Windows environments, identity lifecycle, endpoint hardening, and SLA-driven incident resolution (95%+ SLA compliance). Hands-on in Active Directory, Microsoft Intune, Entra ID, Zscaler, CrowdStrike Falcon, Accops HySecure, VMware multi-VM labs, Ubuntu Linux & systemd, and cloud migration/lab workflows across AWS, Azure, and GCP. Immediate joiner targeting Cloud Support Engineer, Cloud Operations Engineer, and Systems & Infrastructure Administrator roles.
 
 TECHNICAL SKILLS:
-- Cloud Platforms: AWS (EC2, S3, VPC, IAM, RDS, Route 53, CloudWatch, Auto Scaling, Security Groups); Microsoft Azure (AZ-900 Certified, Entra ID, Resource Groups, Intune); Google Cloud Platform (Cloud Functions, BigQuery serverless ingestion, Cloud IAM).
-- Systems Administration & Identity: Windows Server, Active Directory Domain Services (users, groups, OUs, Group Policy Objects / GPOs, domain joins), Linux (Ubuntu/Debian, SSH, systemd, user management, bash), Microsoft 365 Admin.
-- Networking & Security: TCP/IP, DNS records & resolution troubleshooting, DHCP, static IP assignment, VPN tunneling, LAN/Wi-Fi triage, enterprise firewall issue triage, endpoint security isolation.
-- Containers & Scripting: Docker, Docker Compose, container networking, persistent volumes, Python (REST APIs, JSON schema normalization, automated logging), Bash automation.
-- ITSM & Operations: ServiceNow incident/request lifecycle, SLA tracking (95%+ adherence), IT asset management, vendor escalations, VIP executive support, hardware diagnostics & upgrades.
-
-CERTIFICATIONS & CLOUD TRAINING:
-- Microsoft Certified: Azure Fundamentals (AZ-900) | Certified 2026
-- AWS Solutions Architect - Associate Training | Atari Classes (Coursework & Hands-on Labs Completed)
-
-CLOUD & INFRASTRUCTURE PROJECTS:
-1. Serverless Weather Data Ingestion Pipeline (Python, Google Cloud Functions, BigQuery, Cloud IAM)
-   - Built automated serverless ETL ingestion pipeline collecting external weather observation feeds via REST APIs.
-   - Implemented schema normalization, exception handling, and idempotent record ingestion into BigQuery analytical tables.
-   - Configured least-privilege Cloud IAM service account roles, eliminating hardcoded keys.
-
-2. Automated IP Geolocation Analytics Logger (Python, Google Cloud Functions, BigQuery, API Integration)
-   - Constructed serverless event-driven logging pipeline extracting IP metadata and resolving geographic attributes via external APIs.
-   - Designed validation checks for malformed requests and implemented comprehensive cloud logging for error diagnostics.
-
-3. Containerized Local AI Inference Server (Linux, Docker, Docker Compose, Ollama, Open WebUI)
-   - Deployed self-hosted local language model runtime using Docker container stacks on Linux.
-   - Configured isolated Docker bridge networking between Ollama API and Open WebUI frontend, persistent storage volumes, and CPU/GPU monitoring.
-
-4. Active Directory Domain Services & Identity Lab (Windows Server, AD DS, DNS, Group Policy)
-   - Configured isolated enterprise Windows Server directory services lab with forest/domain structures and DNS lookup zones.
-   - Enforced Group Policy Objects (GPOs) for workstation baseline security, password policies, and delegated rights.
-   - Validated client workstation domain joins and Kerberos authentication tokens.
+- Cloud & Migration: AWS (EC2, S3, VPC, IAM, RDS, CloudWatch); Azure (AZ-900: Compute, VNets, Storage, Entra ID, RBAC, Azure Policy, Cost Mgmt); GCP (Cloud Functions, BigQuery, Cloud IAM); bidirectional Google Workspace <-> Entra ID & on-prem server migration support
+- Identity & Endpoint: Active Directory (AD DS, OUs, GPO, Kerberos), Microsoft Entra ID, Microsoft Intune (hardening, compliance baselines, app deployment), Microsoft 365, CrowdStrike Falcon (EDR alert triage)
+- Linux & Virtualization: Ubuntu, Debian, SSH, systemd (services & timers), VMware (multi-VM lab testing, snapshots, OS validation), Windows Server, Windows 10/11
+- Networking & Secure Access: TCP/IP, DNS, VPN, Accops HySecure (ZTNA), Zscaler (Client Connector, ZIA/ZPA policies), LAN/Wi-Fi, static IP configuration
+- ITSM, Remote Support & Ops: ServiceNow, SapphireIMS, ManageEngine (Remote Access / Endpoint Mgmt), Microsoft Quick Assist, SLA tracking, patch coordination, software deployment, RCA
+- Scripting & Tools: PowerShell, Bash, Python, Linux CLI, Git (post-commit hooks & version control), REST APIs
 
 PROFESSIONAL EXPERIENCE:
-- Desktop Support Engineer L2 | Insight Business Machine Pvt Ltd (Mar 2026 – Present)
-  * Monitored operational availability and health of enterprise on-premise servers, network switches, and executive video infrastructure.
-  * Administered Active Directory: account provisioning, password resets, OU management, and security GPO deployment.
-  * Delivered Tier-2 technical support to VIP executives and end users; deployed enterprise software updates.
-  * Coordinated and tracked third-party hardware/software vendor escalations to full resolution.
+- Desktop Support Engineer L2 | Insight Business Machines Pvt Ltd (Jul 2025 - Oct 2026)
+  * Managed incidents and service requests in ServiceNow and SapphireIMS (10-20 tickets/day, 95%+ SLA compliance), supporting 100+ users remotely via Microsoft Quick Assist across Windows and cloud-connected environments.
+  * Executed Microsoft Intune hardening and compliance baselines—including USB/removable-storage controls, application restrictions, sign-in restrictions, and device compliance policies.
+  * Configured and supported Zscaler client rollouts and access policies alongside Accops HySecure and enterprise software packaging/deployment.
+  * Supported cloud migration and sync workflows between Google Workspace, Microsoft Entra ID, and on-premises servers (identity/domain mapping, cutover readiness, access validation, and post-migration triage).
+  * Triaged CrowdStrike endpoint-security alerts and connectivity anomalies, coordinating escalations with Systems Administration and Patch Management teams.
+  * Administered Active Directory identity lifecycle (provisioning, deprovisioning, OU maintenance, Group Policy deployment) and performed remote domain joins, static IP, and DNS-cache troubleshooting.
 
-- Remote Support Engineer | CMS IT Services (Jul 2025 – Mar 2026)
-  * Provided multi-tenant remote technical support to 100+ distributed enterprise users across Windows environments.
-  * Resolved 10–20 ServiceNow incidents daily while sustaining 95%+ SLA compliance during peak volume cycles.
-  * Executed remote domain joins, static IP configurations, and automated application rollouts.
-  * Triaged firewall connectivity anomalies and endpoint security events in collaboration with Security and SysAdmin teams.
+- Desktop Support Engineer | Orient Technologies (Jun 2024 - Jul 2025)
+  * Delivered enterprise infrastructure and remote support for 80+ users using ManageEngine covering OS imaging, workstation deployment, and Active Directory domain integration.
+  * Diagnosed LAN/Wi-Fi connectivity, corporate VPN access, and print-server queue failures; maintained hardware/software asset inventories for compliance tracking.
 
-- Desktop Support Engineer | Orient Technologies (Jun 2024 – Jul 2025)
-  * Delivered onsite IT infrastructure support for 80+ enterprise users; performed OS imaging and domain integration.
-  * Diagnosed and remediated LAN/Wi-Fi outages, printer queues, and corporate VPN client tunneling issues.
-  * Maintained accurate IT hardware and software asset inventories.
+- Desktop Support Engineer | Real Infotechnologies (Oct 2023 - May 2024)
+  * Managed employee onboarding/offboarding including workstation provisioning, corporate email access, and VPN credential setup.
+  * Troubleshot hybrid/remote VPN connectivity, enterprise applications, and hardware diagnostics (preventive maintenance, RAM/SSD upgrades).
 
-- Desktop Support Engineer | Real Infotechnologies (Oct 2023 – Jun 2024)
-  * Orchestrated employee onboarding/offboarding workflows, workstation setup, VPN credentials, and asset distribution.
-  * Supported hybrid and remote workforces with VPN access and connectivity troubleshooting.
-  * Conducted hardware diagnostics and physical upgrades (RAM expansions, SSD swaps).
+Prior Non-IT Experience: Data Research Analyst (Hybrid Demand ITES, Sep 2019 - Aug 2021); Production Supervisor & Lab Chemist (Aroma Intermediate Pvt Ltd, Jan 2018 - May 2019).
 
-- Data Research Analyst | Hybrid Demand ITES (Sep 2019 – Aug 2021)
-  * Conducted technical prospect analysis and enterprise lead verification utilizing LinkedIn and structured data modeling.
+TECHNICAL PROJECTS & LABS:
+- Active Directory & Multi-VM Testing Lab | VMware, Windows Server, Ubuntu Linux, DNS, GPO
+  * Built isolated multi-VM environments in VMware to test OS builds, software rollouts, and cross-VM connectivity; deployed an AD forest/domain with forward/reverse DNS zones, OUs, security groups, baseline GPOs, Kerberos authentication validation, and recovery snapshots.
+- Self-Hosted Linux Server & Automated Monitoring Stack | Ubuntu Linux, systemd, Bash, Git
+  * Engineered custom systemd user services and timers to manage local inference servers (llama-server, llama-embed) and automated repository indexing via global Git post-commit hooks; built a 15-second thermal polling timer alerting at 90C CPU/GPU thresholds and a custom llm-status Bash diagnostic utility.
+- Serverless Cloud Data Pipelines | Google Cloud Functions, BigQuery, Cloud IAM, Python, REST APIs
+  * Built event-driven ETL pipelines (weather data ingestion and IP geolocation audit logging) with payload validation, partitioned BigQuery tables, Cloud Logging, and least-privilege service-account IAM roles.
 
-- Production Supervisor & Lab Chemist | Aroma Intermediate Pvt Ltd (Jan 2018 – May 2019)
-  * Supervised chemical plant unit operations (distillation columns, reactors, pumps) under strict SOPs.
-  * Diagnosed mechanical and process anomalies with disciplined root-cause analysis methodologies.
-  * Conducted analytical testing (Gas Chromatography, TLC) and managed Effluent Treatment Plant (ETP) operations.
+CERTIFICATIONS & TECHNICAL TRAINING:
+- Microsoft Certified: Azure Fundamentals (AZ-900) — 2026. Core topics: cloud concepts (IaaS/PaaS/SaaS, shared responsibility), Azure architecture & core services (compute, networking, storage, Virtual Machines, VNets), identity, access & security (Microsoft Entra ID, RBAC, Zero Trust), and governance/cost management (Azure Policy, resource locks, budgets, SLAs).
+- AWS Solutions Architect – Associate Training — Attari Classes (coursework & labs completed; not certified). Covered multi-AZ VPC design, NAT gateways, IAM least privilege, S3 lifecycle, EC2 Auto Scaling, RDS failover, and CloudWatch.
 
 EDUCATION:
-- Bachelor of Engineering (B.E.) in Chemical Engineering | MGM's Jawaharlal Nehru Engineering College (2012 – 2016) | First Class (60%)
-- Post Graduate Diploma in Process Engineering | Suvidya Institute of Technology (2016) | Grade B (66%)
-- Diploma in Plastic & Polymer Engineering | Institute of Petrochemical Engineering, DBATU (2009 – 2012) | First Class (64%)
+- B.E., Chemical Engineering | MGM's Jawaharlal Nehru Engineering College, Aurangabad | 2012 - 2016
+- Post Graduate Diploma, Process Engineering | Suvidya Institute of Technology | 2016
+- Diploma, Plastic & Polymer Engineering | Institute of Petrochemical Engineering, Lonere | 2009 - 2012
 `;
 
   // Attach Copy Handler
@@ -147,38 +117,45 @@ EDUCATION:
         }
       });
 
-      // Calculate score
-      const totalEvaluated = matched.length + Math.min(missing.length, 6);
-      const score = totalEvaluated > 0 ? Math.round((matched.length / totalEvaluated) * 100) : 85;
-      const displayScore = Math.max(score, 75); // Realistic cloud match range
+      // Calculate honest match score across Maaz's core cloud/IT keyword set
+      const matchPercent = PROFILE_KEYWORDS.length > 0
+        ? Math.round((matched.length / PROFILE_KEYWORDS.length) * 100)
+        : 0;
+      const tierLabel = matched.length === 0
+        ? 'No cloud/IT keywords detected — paste a technical job description.'
+        : `${matched.length} of ${PROFILE_KEYWORDS.length} core cloud &amp; infrastructure competencies matched.`;
 
       resultsContainer.innerHTML = `
-        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 16px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 6px;">
           <div>
-            <h4 style="font-size: 1.15rem; margin-bottom: 4px; color: var(--text-primary);">ATS Keyword Match Score</h4>
-            <p style="font-size: 0.88rem; margin: 0; color: var(--text-secondary);">Evaluated against Maaz Solkar's verified cloud &amp; infrastructure competencies.</p>
+            <h4 style="font-size: 1.08rem; margin-bottom: 3px; color: var(--text-primary);">ATS Keyword Match Breakdown</h4>
+            <p style="font-size: 0.87rem; margin: 0; color: var(--text-secondary);">${tierLabel}</p>
           </div>
-          <div style="font-size: 2rem; font-weight: 800; color: var(--color-success); background: var(--color-success-light); padding: 8px 20px; border-radius: 9999px; border: 1.5px solid var(--color-success);">
-            ${displayScore}% Match
+          <div class="mono-num" style="font-size: 1.35rem; font-weight: 700; color: var(--text-accent); background: var(--color-primary-light); padding: 6px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-accent);">
+            ${matchPercent}% Coverage
           </div>
         </div>
 
+        <div class="matcher-bar-track" role="progressbar" aria-valuenow="${matchPercent}" aria-valuemin="0" aria-valuemax="100" aria-label="Keyword match coverage">
+          <div class="matcher-bar-fill" style="width: ${matchPercent}%;"></div>
+        </div>
+
         <div style="margin-bottom: 14px;">
-          <strong style="font-size: 0.9rem; color: var(--text-primary); display: block; margin-bottom: 8px;">Matched Target Keywords in Job Description (${matched.length}):</strong>
+          <strong style="font-size: 0.88rem; color: var(--text-primary); display: block; margin-bottom: 8px;">Matched Keywords Found in Job Description (${matched.length}):</strong>
           <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-            ${matched.length > 0 ? matched.map(m => `<span class="badge badge-success" style="font-size: 0.82rem;">✓ ${m}</span>`).join('') : '<span style="font-size: 0.85rem; color: var(--text-muted);">Paste a cloud-focused job description to see matches.</span>'}
+            ${matched.length > 0 ? matched.map(m => `<span class="badge badge-success">${m}</span>`).join('') : '<span style="font-size: 0.85rem; color: var(--text-muted);">No direct matches found in pasted text.</span>'}
           </div>
         </div>
 
         <div>
-          <strong style="font-size: 0.9rem; color: var(--text-primary); display: block; margin-bottom: 8px;">Additional Core Strengths Maaz Brings to this Role:</strong>
+          <strong style="font-size: 0.88rem; color: var(--text-primary); display: block; margin-bottom: 8px;">Additional Core Strengths Not Listed in This JD:</strong>
           <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-            ${missing.slice(0, 8).map(m => `<span class="badge" style="font-size: 0.82rem;">+ ${m}</span>`).join('')}
+            ${missing.slice(0, 10).map(m => `<span class="badge">${m}</span>`).join('')}
           </div>
         </div>
       `;
       resultsContainer.classList.add('active');
-      window.showToast(`Analyzed! Match Score: ${displayScore}%`, 'success');
+      window.showToast(`Analyzed: ${matched.length} keywords matched (${matchPercent}% coverage)`, matched.length > 0 ? 'success' : 'info');
     });
   }
 

@@ -16,8 +16,8 @@
   <rect width="840" height="400" rx="16" fill="url(#bgAd)" />
   <rect x="1" y="1" width="838" height="398" rx="15" fill="none" stroke="#334155" stroke-width="1.5" />
 
-  <text x="40" y="45" font-family="-apple-system, sans-serif" font-size="16" font-weight="700" fill="#38bdf8" letter-spacing="1">ACTIVE DIRECTORY DOMAIN SERVICES LAB ARCHITECTURE</text>
-  <text x="40" y="68" font-family="-apple-system, sans-serif" font-size="12" fill="#94a3b8">Forest Root, AD DS Role, DNS Integration, OU Hierarchies, Group Policy (GPOs) &amp; Client Domain Joins</text>
+  <text x="40" y="45" font-family="-apple-system, sans-serif" font-size="16" font-weight="700" fill="#38bdf8" letter-spacing="1">ACTIVE DIRECTORY &amp; MULTI-VM TESTING LAB</text>
+  <text x="40" y="68" font-family="-apple-system, sans-serif" font-size="12" fill="#94a3b8">VMware Multi-VM, Windows Server, Ubuntu Linux, AD DS, DNS Zones, GPOs &amp; Recovery Snapshots</text>
 
   <!-- Domain Controller Node -->
   <g transform="translate(40, 110)" filter="url(#shadowAd)">

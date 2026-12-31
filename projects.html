@@ -5,15 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cloud &amp; Infrastructure Projects | Maaz Solkar</title>
   
-  <meta name="description" content="Explore hands-on cloud and infrastructure projects built by Maaz Solkar: GCP Serverless Weather Logger, IP Geolocation Pipeline, Local AI Docker Server, and Active Directory Lab.">
-  <meta name="keywords" content="Maaz Solkar, Cloud Projects, GCP Cloud Functions, BigQuery, Local AI Server, Docker, Ollama, Active Directory Lab, Windows Server">
+  <meta name="description" content="Hands-on technical projects and labs by Maaz Solkar: Active Directory &amp; Multi-VM Testing Lab (VMware), Self-Hosted Linux Server &amp; Automated Monitoring Stack (systemd, Bash, Git), and Serverless Cloud Data Pipelines (GCP Cloud Functions, BigQuery).">
+  <meta name="keywords" content="Maaz Solkar, Cloud Projects, VMware, Active Directory Lab, Ubuntu Linux, systemd, Bash, Git Hooks, GCP Cloud Functions, BigQuery, Python">
   <meta name="author" content="Maaz Solkar">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://maazsolkar.github.io/projects.html">
 
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0f10">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://maazsolkar.github.io/projects.html">
+  <meta property="og:title" content="Cloud &amp; Infrastructure Projects | Maaz Solkar">
+  <meta property="og:description" content="Active Directory &amp; Multi-VM Testing Lab (VMware), Self-Hosted Linux &amp; systemd Monitoring Stack, and Serverless GCP Cloud Data Pipelines.">
+  <meta property="og:image" content="https://maazsolkar.github.io/assets/images/og-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="stylesheet" href="css/main.css">
@@ -24,8 +36,8 @@
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Cloud and Infrastructure Projects - Maaz Solkar",
-    "description": "Production-grade cloud, containerization, and directory services implementations with architecture diagrams.",
+    "name": "Technical Projects & Labs - Maaz Solkar",
+    "description": "Cloud data pipelines, VMware multi-VM Active Directory lab, and Ubuntu Linux systemd monitoring stack with architecture diagrams.",
     "url": "https://maazsolkar.github.io/projects.html"
   }
   </script>
@@ -39,10 +51,10 @@
     <div class="container nav-container">
       <a href="index.html" class="brand-logo" aria-label="Maaz Solkar Homepage">
         <svg viewBox="0 0 100 100" aria-hidden="true">
-          <rect width="100" height="100" rx="20" fill="#0284c7" />
+          <rect width="100" height="100" rx="20" fill="#0f766e" />
           <path d="M30 65 L30 35 L40 50 L50 35 L50 65" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
-          <path d="M60 62 C60 62 67 65 72 61 C77 57 71 52 64 50 C57 48 57 40 65 37 C71 35 75 38 75 38" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="78" cy="22" r="5" fill="#10b981" />
+          <path d="M60 62 C60 62 67 65 72 61 C77 57 71 52 64 50 C57 48 57 40 65 37 C71 35 75 38 75 38" fill="none" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="78" cy="22" r="5" fill="#34d399" />
         </svg>
         <div class="brand-logo-text">
           <span class="brand-name">Maaz Solkar</span>
@@ -101,28 +113,108 @@
     <div class="container">
       
       <div class="section-header">
-        <span class="section-eyebrow">Cloud &amp; Infrastructure Labs</span>
+        <span class="section-eyebrow">Technical Projects &amp; Labs</span>
         <h1 class="section-title">Hands-On Implementations &amp; Architecture Specs</h1>
         <p class="section-description">
-          Detailed architectural blueprints, operational handover documentation, security controls, and verification checklists. Click any diagram to inspect full-screen architecture specs.
+          Practical cloud, VMware multi-VM Active Directory, and Ubuntu Linux automation labs. Click any diagram to inspect the full architecture spec.
         </p>
       </div>
 
       <!-- Filter Tabs -->
       <div class="filter-tabs" data-filter-group=".project-card">
         <button type="button" class="filter-tab active" data-filter="all">All Projects (4)</button>
-        <button type="button" class="filter-tab" data-filter="serverless">Serverless &amp; Cloud (2)</button>
-        <button type="button" class="filter-tab" data-filter="containers">Linux &amp; Containers (1)</button>
-        <button type="button" class="filter-tab" data-filter="identity">Identity &amp; Systems (1)</button>
+        <button type="button" class="filter-tab" data-filter="identity">Identity &amp; Multi-VM (1)</button>
+        <button type="button" class="filter-tab" data-filter="linux">Linux &amp; Monitoring (1)</button>
+        <button type="button" class="filter-tab" data-filter="serverless">Cloud Data Pipelines (2)</button>
       </div>
 
       <!-- Projects Grid -->
       <div class="projects-grid">
 
-        <!-- 1. GCP Weather Logger -->
+        <!-- 1. Active Directory & Multi-VM Testing Lab -->
+        <article id="ad-lab" class="project-card" data-category="identity">
+          <div class="project-preview" onclick="openProjectModal('Active Directory & Multi-VM Testing Lab', 'assets/images/ad-lab-arch.svg', '<div style=\'line-height: 1.6; font-size: 0.95rem;\'><p><strong>Stack:</strong> VMware, Windows Server, Ubuntu Linux, DNS, GPO.</p><p><strong>Core Objectives:</strong> Isolated multi-VM testing environments in VMware to validate OS builds, software rollouts, cross-VM connectivity, and enterprise directory services.</p><ul><li>Deployed AD forest/domain with forward and reverse DNS zones.</li><li>Provisioned OUs, security groups, and baseline GPOs.</li><li>Validated Kerberos authentication and documented recovery snapshots.</li></ul></div>')">
+            <img src="assets/images/ad-lab-arch.svg" alt="Active Directory and Multi-VM Testing Lab Architecture" loading="lazy">
+            <div class="project-preview-overlay">
+              <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
+              <span>Click to Expand Architecture Spec</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-header-row">
+              <h2 class="project-title">Active Directory &amp; Multi-VM Testing Lab</h2>
+              <span class="project-category-badge">VMware &amp; AD DS</span>
+            </div>
+            <p class="project-desc">
+              Built isolated multi-VM environments in VMware to test OS builds, software rollouts, and cross-VM connectivity; deployed an AD forest/domain with forward/reverse DNS zones, OUs, security groups, baseline GPOs, Kerberos validation, and recovery snapshots.
+            </p>
+            <div style="background: var(--bg-tertiary); padding: 14px; border-radius: var(--radius-md); margin-bottom: 16px; font-size: 0.88rem; border: 1px solid var(--border-subtle);">
+              <strong>Key Lab Controls:</strong>
+              <ul style="margin-left: 18px; margin-top: 6px; color: var(--text-secondary);">
+                <li>Multi-VM testing across Windows Server &amp; Ubuntu Linux in VMware</li>
+                <li>Forward/reverse DNS zones, OU delegation &amp; baseline GPOs</li>
+                <li>Kerberos authentication verification &amp; recovery snapshots</li>
+              </ul>
+            </div>
+            <div class="project-tech-stack">
+              <span class="project-tech-pill">VMware</span>
+              <span class="project-tech-pill">Windows Server</span>
+              <span class="project-tech-pill">Ubuntu Linux</span>
+              <span class="project-tech-pill">DNS</span>
+              <span class="project-tech-pill">GPO</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="openProjectModal('Active Directory & Multi-VM Testing Lab', 'assets/images/ad-lab-arch.svg', '<div style=\'line-height: 1.6; font-size: 0.95rem;\'><p><strong>Stack:</strong> VMware, Windows Server, Ubuntu Linux, DNS, GPO.</p><p><strong>Details:</strong> Isolated multi-VM testing of OS builds, software rollouts, cross-VM connectivity, AD forest/domain, DNS zones, Kerberos auth, and recovery snapshots.</p></div>')">
+                <span>View Architecture Spec</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Self-Hosted Linux Server & Automated Monitoring Stack -->
+        <article id="linux-monitoring" class="project-card" data-category="linux">
+          <div class="project-preview" onclick="openProjectModal('Self-Hosted Linux Server & Automated Monitoring Stack', 'assets/images/local-ai-arch.svg', '<div style=\'line-height: 1.6; font-size: 0.95rem;\'><p><strong>Stack:</strong> Ubuntu Linux, systemd (services &amp; timers), Bash, Git hooks.</p><p><strong>Core Objectives:</strong> Reliable local inference operations and automated health monitoring on Ubuntu Linux.</p><ul><li>Engineered custom systemd user services and timers for llama-server and llama-embed.</li><li>Automated repository indexing via global Git post-commit hooks.</li><li>Built a 15-second thermal polling timer alerting at 90°C CPU/GPU thresholds.</li><li>Created the custom llm-status Bash diagnostic utility for rapid health checks.</li></ul></div>')">
+            <img src="assets/images/local-ai-arch.svg" alt="Self-Hosted Linux Server and Automated Monitoring Stack Architecture" loading="lazy">
+            <div class="project-preview-overlay">
+              <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
+              <span>Click to Expand Architecture Spec</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-header-row">
+              <h2 class="project-title">Self-Hosted Linux Server &amp; Automated Monitoring Stack</h2>
+              <span class="project-category-badge">Linux &amp; systemd</span>
+            </div>
+            <p class="project-desc">
+              Engineered custom systemd user services and timers to manage local inference servers (llama-server, llama-embed) and automated repository indexing via global Git post-commit hooks; built a 15-second thermal polling timer alerting at 90°C CPU/GPU thresholds and a custom <code>llm-status</code> Bash diagnostic utility.
+            </p>
+            <div style="background: var(--bg-tertiary); padding: 14px; border-radius: var(--radius-md); margin-bottom: 16px; font-size: 0.88rem; border: 1px solid var(--border-subtle);">
+              <strong>Key Operational Controls:</strong>
+              <ul style="margin-left: 18px; margin-top: 6px; color: var(--text-secondary);">
+                <li>15-second systemd thermal polling timer alerting at 90°C CPU/GPU thresholds</li>
+                <li>Global Git post-commit hooks automating repository indexing</li>
+                <li>Custom <code>llm-status</code> Bash CLI utility for real-time diagnostics</li>
+              </ul>
+            </div>
+            <div class="project-tech-stack">
+              <span class="project-tech-pill">Ubuntu Linux</span>
+              <span class="project-tech-pill">systemd Services &amp; Timers</span>
+              <span class="project-tech-pill">Bash</span>
+              <span class="project-tech-pill">Git Hooks</span>
+              <span class="project-tech-pill">Thermal Alerting</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="openProjectModal('Self-Hosted Linux Server & Automated Monitoring Stack', 'assets/images/local-ai-arch.svg', '<div style=\'line-height: 1.6; font-size: 0.95rem;\'><p><strong>Stack:</strong> Ubuntu Linux, systemd, Bash, Git.</p><p><strong>Details:</strong> Managed llama-server and llama-embed via systemd user units, automated indexing with Git post-commit hooks, 15s thermal timer (90°C alerts), and llm-status diagnostic CLI.</p></div>')">
+                <span>View Architecture Spec</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. GCP Weather Logger -->
         <article id="gcp-weather" class="project-card" data-category="serverless">
-          <div class="project-preview" onclick="openProjectModal('GCP Serverless Weather Logger Architecture', 'assets/images/gcp-weather-arch.svg', '<div style=\'line-height: 1.6; font-size: 0.95rem;\'><p><strong>Stack:</strong> Python 3.11, Google Cloud Functions, BigQuery, Cloud IAM, REST APIs.</p><p><strong>Core Objectives:</strong> Automatically ingest meteorological data, perform schema normalization and data type casting, and persist structured analytical records into BigQuery without ongoing server maintenance.</p><p><strong>Operational Handover &amp; Security:</strong></p><ul><li>Dedicated IAM Service Account with least-privilege BigQuery Data Editor roles.</li><li>All API tokens stored in managed secret references—zero credentials hardcoded.</li><li>Automated error logging in Cloud Logging for real-time monitoring and retry policies.</li></ul></div>')">
-            <img src="assets/images/gcp-weather-arch.svg" alt="GCP Weather Logger Architecture" loading="lazy">
+          <div class="project-preview" onclick="openProjectModal('Serverless Weather Data Ingestion Pipeline', 'assets/images/gcp-weather-arch.svg', '<div style=\'line-height: 1.6; font-size: 0.95rem;\'><p><strong>Stack:</strong> Google Cloud Functions, BigQuery, Cloud IAM, Python, REST APIs.</p><p><strong>Core Objectives:</strong> Event-driven ETL pipeline with payload validation, partitioned BigQuery tables, Cloud Logging, and least-privilege service-account IAM roles.</p></div>')">
+            <img src="assets/images/gcp-weather-arch.svg" alt="GCP Weather Data Pipeline Architecture" loading="lazy">
             <div class="project-preview-overlay">
               <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
               <span>Click to Expand Architecture Spec</span>
@@ -134,34 +226,34 @@
               <span class="project-category-badge">GCP &amp; Python</span>
             </div>
             <p class="project-desc">
-              Constructed an automated event-driven ETL data pipeline in Python deployed on Google Cloud Functions. Collects external atmospheric metrics, performs JSON schema normalization, and streams structured records directly into BigQuery analytical storage.
+              Event-driven serverless ETL pipeline in Python on Google Cloud Functions that validates external REST API weather feeds and loads structured records into partitioned BigQuery tables with Cloud Logging and least-privilege IAM.
             </p>
             <div style="background: var(--bg-tertiary); padding: 14px; border-radius: var(--radius-md); margin-bottom: 16px; font-size: 0.88rem; border: 1px solid var(--border-subtle);">
               <strong>Key Operational Controls:</strong>
               <ul style="margin-left: 18px; margin-top: 6px; color: var(--text-secondary);">
-                <li>Least-privilege IAM service account authentication</li>
-                <li>Partitioned BigQuery dataset for optimized query costs</li>
-                <li>Defensive exception handling for API timeouts and malformed payloads</li>
+                <li>Least-privilege service-account Cloud IAM roles</li>
+                <li>Partitioned BigQuery tables for cost-efficient querying</li>
+                <li>Payload validation and Cloud Logging error diagnostics</li>
               </ul>
             </div>
             <div class="project-tech-stack">
               <span class="project-tech-pill">Google Cloud Functions</span>
-              <span class="project-tech-pill">Google BigQuery</span>
-              <span class="project-tech-pill">Python 3</span>
+              <span class="project-tech-pill">BigQuery</span>
               <span class="project-tech-pill">Cloud IAM</span>
+              <span class="project-tech-pill">Python</span>
               <span class="project-tech-pill">REST APIs</span>
             </div>
             <div class="project-actions">
-              <button type="button" class="btn btn-primary btn-sm" onclick="openProjectModal('GCP Serverless Weather Logger Architecture', 'assets/images/gcp-weather-arch.svg', '<div style=\'line-height: 1.6; font-size: 0.95rem;\'><p><strong>Stack:</strong> Python 3.11, Google Cloud Functions, BigQuery, Cloud IAM, REST APIs.</p><p><strong>Core Objectives:</strong> Automatically ingest meteorological data, perform schema normalization and data type casting, and persist structured analytical records into BigQuery without ongoing server maintenance.</p><p><strong>Operational Handover &amp; Security:</strong></p><ul><li>Dedicated IAM Service Account with least-privilege BigQuery Data Editor roles.</li><li>All API tokens stored in managed secret references—zero credentials hardcoded.</li><li>Automated error logging in Cloud Logging for real-time monitoring and retry policies.</li></ul></div>')">
+              <button type="button" class="btn btn-primary btn-sm" onclick="openProjectModal('Serverless Weather Data Ingestion Pipeline', 'assets/images/gcp-weather-arch.svg', '<div style=\'line-height: 1.6; font-size: 0.95rem;\'><p><strong>Stack:</strong> Google Cloud Functions, BigQuery, Cloud IAM, Python, REST APIs.</p><p><strong>Details:</strong> Automated ETL ingestion with schema normalization, payload validation, partitioned BigQuery tables, and Cloud Logging.</p></div>')">
                 <span>View Architecture Spec</span>
               </button>
             </div>
           </div>
         </article>
 
-        <!-- 2. IP Geo Location Logger -->
+        <!-- 4. IP Geo Location Logger -->
         <article id="ip-geo" class="project-card" data-category="serverless">
-          <div class="project-preview" onclick="openProjectModal('IP Geolocation Event Pipeline Architecture', 'assets/images/ip-geo-arch.svg', '<div style=\'line-height: 1.6; font-size: 0.95rem;\'><p><strong>Stack:</strong> Python 3, Google Cloud Functions, BigQuery, REST HTTP Endpoint.</p><p><strong>Core Objectives:</strong> Serverless IP ingestion service that processes IP addresses, queries external geolocation services, and persists coordinates and regional attributes into an analytical BigQuery table.</p><p><strong>Privacy &amp; Security Design:</strong></p><ul><li>Client identifiers are cryptographically hashed before persistent warehouse storage.</li><li>Strict input validation prevents HTTP header injection or malformed IPv4/IPv6 strings.</li><li>Idempotent record ingestion to avoid duplicate telemetry rows.</li></ul></div>')">
+          <div class="project-preview" onclick="openProjectModal('IP Geolocation Audit Logging Pipeline', 'assets/images/ip-geo-arch.svg', '<div style=\'line-height: 1.6; font-size: 0.95rem;\'><p><strong>Stack:</strong> Google Cloud Functions, BigQuery, Cloud IAM, Python, REST APIs.</p><p><strong>Core Objectives:</strong> Serverless event-driven IP geolocation audit logging pipeline with payload validation, partitioned BigQuery storage, Cloud Logging, and least-privilege service-account IAM roles.</p></div>')">
             <img src="assets/images/ip-geo-arch.svg" alt="IP Geolocation Pipeline Architecture" loading="lazy">
             <div class="project-preview-overlay">
               <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
@@ -170,111 +262,29 @@
           </div>
           <div class="project-body">
             <div class="project-header-row">
-              <h2 class="project-title">Automated IP Geolocation Analytics Logger</h2>
-              <span class="project-category-badge">Cloud Analytics</span>
+              <h2 class="project-title">IP Geolocation Audit Logging Pipeline</h2>
+              <span class="project-category-badge">GCP &amp; Analytics</span>
             </div>
             <p class="project-desc">
-              Designed an event-triggered IP lookup and audit service running on Cloud Functions. Resolves geographic attributes (country, city, latitude/longitude, ISP) and stores clean records into Google BigQuery for security diagnostics and traffic heatmaps.
+              Event-driven serverless pipeline that resolves IP geolocation attributes via external REST APIs, validates incoming payloads, and stores structured audit records in partitioned BigQuery tables with Cloud Logging and least-privilege IAM.
             </p>
             <div style="background: var(--bg-tertiary); padding: 14px; border-radius: var(--radius-md); margin-bottom: 16px; font-size: 0.88rem; border: 1px solid var(--border-subtle);">
               <strong>Key Operational Controls:</strong>
               <ul style="margin-left: 18px; margin-top: 6px; color: var(--text-secondary);">
-                <li>Strict regex sanitization of input IPv4/IPv6 address strings</li>
-                <li>Cryptographic anonymization to protect internal user privacy</li>
-                <li>Asynchronous batching and Cloud Logging integration</li>
+                <li>Input validation for malformed requests</li>
+                <li>Least-privilege service-account IAM access</li>
+                <li>Structured Cloud Logging for error diagnostics</li>
               </ul>
             </div>
             <div class="project-tech-stack">
               <span class="project-tech-pill">Google Cloud Functions</span>
-              <span class="project-tech-pill">Google BigQuery</span>
+              <span class="project-tech-pill">BigQuery</span>
+              <span class="project-tech-pill">Cloud Logging</span>
               <span class="project-tech-pill">Python</span>
-              <span class="project-tech-pill">JSON Parsing</span>
-              <span class="project-tech-pill">API Security</span>
+              <span class="project-tech-pill">REST APIs</span>
             </div>
             <div class="project-actions">
-              <button type="button" class="btn btn-primary btn-sm" onclick="openProjectModal('IP Geolocation Event Pipeline Architecture', 'assets/images/ip-geo-arch.svg', '<div style=\'line-height: 1.6; font-size: 0.95rem;\'><p><strong>Stack:</strong> Python 3, Google Cloud Functions, BigQuery, REST HTTP Endpoint.</p><p><strong>Core Objectives:</strong> Serverless IP ingestion service that processes IP addresses, queries external geolocation services, and persists coordinates and regional attributes into an analytical BigQuery table.</p><p><strong>Privacy &amp; Security Design:</strong></p><ul><li>Client identifiers are cryptographically hashed before persistent warehouse storage.</li><li>Strict input validation prevents HTTP header injection or malformed IPv4/IPv6 strings.</li><li>Idempotent record ingestion to avoid duplicate telemetry rows.</li></ul></div>')">
-                <span>View Architecture Spec</span>
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <!-- 3. Local AI Server -->
-        <article id="local-ai" class="project-card" data-category="containers">
-          <div class="project-preview" onclick="openProjectModal('Local AI Inference Container Stack', 'assets/images/local-ai-arch.svg', '<div style=\'line-height: 1.6; font-size: 0.95rem;\'><p><strong>Stack:</strong> Linux Ubuntu, Docker &amp; Docker Compose, Ollama Engine, Open WebUI.</p><p><strong>Core Objectives:</strong> Host private, air-gapped language models locally with a web interface, protected behind internal container networking and resource quotas.</p><p><strong>Operational Handover &amp; Reliability:</strong></p><ul><li>Ollama API port 11434 is bound exclusively to the private Docker bridge (never exposed publicly).</li><li>Named volume mounts ensure model weights, user accounts, and chat histories survive host reboots.</li><li>CPU/RAM resource reservations configured to prevent container out-of-memory (OOM) crashes.</li></ul></div>')">
-            <img src="assets/images/local-ai-arch.svg" alt="Local AI Server Architecture" loading="lazy">
-            <div class="project-preview-overlay">
-              <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
-              <span>Click to Expand Architecture Spec</span>
-            </div>
-          </div>
-          <div class="project-body">
-            <div class="project-header-row">
-              <h2 class="project-title">Containerized Local AI Inference Server</h2>
-              <span class="project-category-badge">Docker &amp; Linux</span>
-            </div>
-            <p class="project-desc">
-              Deployed a containerized self-hosted LLM runtime using Docker Compose on Linux. Configured an isolated bridge network linking Ollama's local inference API to an Open WebUI frontend with persistent storage volumes and system resource boundaries.
-            </p>
-            <div style="background: var(--bg-tertiary); padding: 14px; border-radius: var(--radius-md); margin-bottom: 16px; font-size: 0.88rem; border: 1px solid var(--border-subtle);">
-              <strong>Key Operational Controls:</strong>
-              <ul style="margin-left: 18px; margin-top: 6px; color: var(--text-secondary);">
-                <li>Ollama API locked inside Docker bridge network (zero public port exposure)</li>
-                <li>Named persistent Docker volumes ensuring data resilience across host reboots</li>
-                <li>Continuous CPU/RAM resource limits preventing host starvation</li>
-              </ul>
-            </div>
-            <div class="project-tech-stack">
-              <span class="project-tech-pill">Linux Ubuntu</span>
-              <span class="project-tech-pill">Docker</span>
-              <span class="project-tech-pill">Docker Compose</span>
-              <span class="project-tech-pill">Ollama API</span>
-              <span class="project-tech-pill">Open WebUI</span>
-              <span class="project-tech-pill">Resource Management</span>
-            </div>
-            <div class="project-actions">
-              <button type="button" class="btn btn-primary btn-sm" onclick="openProjectModal('Local AI Inference Container Stack', 'assets/images/local-ai-arch.svg', '<div style=\'line-height: 1.6; font-size: 0.95rem;\'><p><strong>Stack:</strong> Linux Ubuntu, Docker &amp; Docker Compose, Ollama Engine, Open WebUI.</p><p><strong>Core Objectives:</strong> Host private, air-gapped language models locally with a web interface, protected behind internal container networking and resource quotas.</p><p><strong>Operational Handover &amp; Reliability:</strong></p><ul><li>Ollama API port 11434 is bound exclusively to the private Docker bridge (never exposed publicly).</li><li>Named volume mounts ensure model weights, user accounts, and chat histories survive host reboots.</li><li>CPU/RAM resource reservations configured to prevent container out-of-memory (OOM) crashes.</li></ul></div>')">
-                <span>View Architecture Spec</span>
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <!-- 4. Active Directory Lab -->
-        <article id="ad-lab" class="project-card" data-category="identity">
-          <div class="project-preview" onclick="openProjectModal('Active Directory Lab Architecture', 'assets/images/ad-lab-arch.svg', '<div style=\'line-height: 1.6; font-size: 0.95rem;\'><p><strong>Stack:</strong> Windows Server, Active Directory Domain Services (AD DS), DNS Server, Group Policy Management.</p><p><strong>Core Objectives:</strong> Hands-on directory services environment configured to build, harden, and validate domain administration, user lifecycles, and policy baselines.</p><p><strong>Operational Handover &amp; Testing:</strong></p><ul><li>Configured root domain controller and verified healthy Active Directory Domain Services.</li><li>Built forward and reverse DNS lookup zones with client record dynamic updates.</li><li>Designed structured OUs and implemented Group Policy Objects (GPOs) for screen timeout, password length, and restricted local administrative rights.</li><li>Joined Windows client VM to domain and confirmed Kerberos ticket authentication.</li></ul></div>')">
-            <img src="assets/images/ad-lab-arch.svg" alt="Active Directory Lab Architecture" loading="lazy">
-            <div class="project-preview-overlay">
-              <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
-              <span>Click to Expand Architecture Spec</span>
-            </div>
-          </div>
-          <div class="project-body">
-            <div class="project-header-row">
-              <h2 class="project-title">Active Directory Domain Services &amp; Identity Lab</h2>
-              <span class="project-category-badge">Identity &amp; Systems</span>
-            </div>
-            <p class="project-desc">
-              Built an isolated Windows Server Active Directory lab. Promoted the Domain Controller, integrated enterprise DNS, structured departmental Organizational Units (OUs), applied security GPOs, and validated client authentication workflows.
-            </p>
-            <div style="background: var(--bg-tertiary); padding: 14px; border-radius: var(--radius-md); margin-bottom: 16px; font-size: 0.88rem; border: 1px solid var(--border-subtle);">
-              <strong>Key Operational Controls:</strong>
-              <ul style="margin-left: 18px; margin-top: 6px; color: var(--text-secondary);">
-                <li>Isolated virtual lab network preventing accidental external DHCP leaks</li>
-                <li>Hardened Group Policy Objects (GPOs) enforcing security baselines</li>
-                <li>Complete disaster recovery snapshots prior to schema adjustments</li>
-              </ul>
-            </div>
-            <div class="project-tech-stack">
-              <span class="project-tech-pill">Windows Server</span>
-              <span class="project-tech-pill">Active Directory (AD DS)</span>
-              <span class="project-tech-pill">Group Policy (GPO)</span>
-              <span class="project-tech-pill">DNS Management</span>
-              <span class="project-tech-pill">Domain Joins</span>
-              <span class="project-tech-pill">Kerberos Auth</span>
-            </div>
-            <div class="project-actions">
-              <button type="button" class="btn btn-primary btn-sm" onclick="openProjectModal('Active Directory Lab Architecture', 'assets/images/ad-lab-arch.svg', '<div style=\'line-height: 1.6; font-size: 0.95rem;\'><p><strong>Stack:</strong> Windows Server, Active Directory Domain Services (AD DS), DNS Server, Group Policy Management.</p><p><strong>Core Objectives:</strong> Hands-on directory services environment configured to build, harden, and validate domain administration, user lifecycles, and policy baselines.</p><p><strong>Operational Handover &amp; Testing:</strong></p><ul><li>Configured root domain controller and verified healthy Active Directory Domain Services.</li><li>Built forward and reverse DNS lookup zones with client record dynamic updates.</li><li>Designed structured OUs and implemented Group Policy Objects (GPOs) for screen timeout, password length, and restricted local administrative rights.</li><li>Joined Windows client VM to domain and confirmed Kerberos ticket authentication.</li></ul></div>')">
+              <button type="button" class="btn btn-primary btn-sm" onclick="openProjectModal('IP Geolocation Audit Logging Pipeline', 'assets/images/ip-geo-arch.svg', '<div style=\'line-height: 1.6; font-size: 0.95rem;\'><p><strong>Stack:</strong> Google Cloud Functions, BigQuery, Cloud IAM, Python, REST APIs.</p><p><strong>Details:</strong> Event-driven geolocation lookup and audit logger with strict payload validation and BigQuery partitioning.</p></div>')">
                 <span>View Architecture Spec</span>
               </button>
             </div>
@@ -304,13 +314,13 @@
         <div class="footer-brand">
           <div class="brand-logo">
             <svg viewBox="0 0 100 100" width="32" height="32" aria-hidden="true">
-              <rect width="100" height="100" rx="20" fill="#0284c7" />
+              <rect width="100" height="100" rx="20" fill="#0f766e" />
               <path d="M30 65 L30 35 L40 50 L50 35 L50 65" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
-              <path d="M60 62 C60 62 67 65 72 61 C77 57 71 52 64 50 C57 48 57 40 65 37 C71 35 75 38 75 38" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+              <path d="M60 62 C60 62 67 65 72 61 C77 57 71 52 64 50 C57 48 57 40 65 37 C71 35 75 38 75 38" fill="none" stroke="#2dd4bf" stroke-width="6" stroke-linecap="round"/>
             </svg>
             <span class="brand-name">Maaz Solkar</span>
           </div>
-          <p>Junior Cloud Engineer &amp; IT/Cloud Administrator. AZ-900 Certified, AWS Solutions Architect trained.</p>
+          <p>Cloud Support Engineer | Cloud Operations Engineer | Systems &amp; Infrastructure Administrator (AZ-900).</p>
         </div>
 
         <div>
@@ -335,7 +345,8 @@
         <div>
           <div class="footer-col-title">Contact</div>
           <ul class="footer-links">
-            <li><a href="mailto:contact.maazsolkar@gmail.com" class="footer-link">contact.maazsolkar@gmail.com</a></li>
+            <li><a href="tel:+918007694048" class="footer-link">+91 8007694048</a></li>
+            <li><a href="mailto:solkarmaaz9@gmail.com" class="footer-link">solkarmaaz9@gmail.com</a></li>
             <li><a href="https://maazsolkar.github.io" class="footer-link">https://maazsolkar.github.io</a></li>
             <li><a href="contact.html" class="footer-link">Send Message →</a></li>
           </ul>
@@ -345,7 +356,7 @@
       <div class="footer-bottom">
         <div>© 2026 Maaz Solkar. All rights reserved.</div>
         <div style="font-size: 0.8rem; color: var(--text-muted);">
-          Privacy Shield: Personal phone numbers, passport, and street addresses are intentionally omitted.
+          Pune, India • Open to Mumbai, Hyderabad &amp; Remote
         </div>
       </div>
     </div>
