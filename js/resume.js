@@ -23,7 +23,7 @@ TECHNICAL SKILLS:
 - Scripting & Tools: PowerShell, Bash, Python, Linux CLI, Git (post-commit hooks & version control), REST APIs
 
 PROFESSIONAL EXPERIENCE:
-- Desktop Support Engineer L2 | Insight Business Machines Pvt Ltd (Jul 2025 - Oct 2026)
+- Desktop Support Engineer L2 | Insight Business Machines Pvt Ltd (Jul 2025 - Oct 2026; Mumbai, India)
   * Managed incidents and service requests in ServiceNow and SapphireIMS (10-20 tickets/day, 95%+ SLA compliance), supporting 100+ users remotely via Microsoft Quick Assist across Windows and cloud-connected environments.
   * Executed Microsoft Intune hardening and compliance baselines—including USB/removable-storage controls, application restrictions, sign-in restrictions, and device compliance policies.
   * Configured and supported Zscaler client rollouts and access policies alongside Accops HySecure and enterprise software packaging/deployment.
@@ -31,11 +31,11 @@ PROFESSIONAL EXPERIENCE:
   * Triaged CrowdStrike endpoint-security alerts and connectivity anomalies, coordinating escalations with Systems Administration and Patch Management teams.
   * Administered Active Directory identity lifecycle (provisioning, deprovisioning, OU maintenance, Group Policy deployment) and performed remote domain joins, static IP, and DNS-cache troubleshooting.
 
-- Desktop Support Engineer | Orient Technologies (Jun 2024 - Jul 2025)
+- Desktop Support Engineer | Orient Technologies (Jun 2024 - Jul 2025; Mumbai, India)
   * Delivered enterprise infrastructure and remote support for 80+ users using ManageEngine covering OS imaging, workstation deployment, and Active Directory domain integration.
   * Diagnosed LAN/Wi-Fi connectivity, corporate VPN access, and print-server queue failures; maintained hardware/software asset inventories for compliance tracking.
 
-- Desktop Support Engineer | Real Infotechnologies (Oct 2023 - May 2024)
+- Desktop Support Engineer | Real Infotechnologies (Oct 2023 - May 2024; Mumbai, India)
   * Managed employee onboarding/offboarding including workstation provisioning, corporate email access, and VPN credential setup.
   * Troubleshot hybrid/remote VPN connectivity, enterprise applications, and hardware diagnostics (preventive maintenance, RAM/SSD upgrades).
 
