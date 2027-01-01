@@ -14,85 +14,89 @@
   const roleInput = document.getElementById('contactRole');
   const messageInput = document.getElementById('contactMessage');
   const honeypot = document.getElementById('botField');
-  const submitBtn = contactForm.querySelector('button[type="submit"]');
+  const notice = document.getElementById('formNotice');
+  const ADDRESS = 'solkarmaaz9@gmail.com';
 
-  // Input sanitizer helper
-  function sanitize(str) {
-    const temp = document.createElement('div');
-    temp.textContent = str;
-    return temp.innerHTML;
+  const fields = [
+    {
+      input: nameInput,
+      check: v => v.length >= 2,
+      message: 'Enter your name or company name.'
+    },
+    {
+      input: emailInput,
+      check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+      message: 'Enter an email address like name@company.com.'
+    },
+    {
+      input: messageInput,
+      check: v => v.length >= 10,
+      message: 'Write a short message, at least 10 characters.'
+    }
+  ];
+
+  function validateField(field) {
+    const ok = field.check(field.input.value.trim());
+    const error = document.getElementById(`${field.input.id}Error`);
+    error.textContent = ok ? '' : field.message;
+    error.hidden = ok;
+    if (ok) field.input.removeAttribute('aria-invalid');
+    else field.input.setAttribute('aria-invalid', 'true');
+    return ok;
   }
 
-  function isValidEmail(email) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  // Once a field shows an error, clear it as soon as it is fixed
+  fields.forEach(field => {
+    field.input.addEventListener('input', () => {
+      if (field.input.hasAttribute('aria-invalid')) validateField(field);
+    });
+  });
+
+  // Returns the draft, or null after showing what needs fixing
+  function buildDraft() {
+    const invalid = fields.filter(field => !validateField(field));
+    if (invalid.length > 0) {
+      notice.hidden = true;
+      invalid[0].input.focus();
+      return null;
+    }
+    const name = nameInput.value.trim();
+    const role = roleInput.value;
+    return {
+      subject: `[https://maazsolkar.github.io] ${role} from ${name}`,
+      body: [
+        'Hello Maaz,',
+        '',
+        `Name / Organization: ${name}`,
+        `Inquiry Type: ${role}`,
+        `Sender Email: ${emailInput.value.trim()}`,
+        '',
+        'Message:',
+        messageInput.value.trim(),
+        '',
+        '---',
+        'Sent via https://maazsolkar.github.io'
+      ].join('\r\n')
+    };
   }
 
   contactForm.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (honeypot && honeypot.value) return;
 
-    // Check Honeypot for bot detection
-    if (honeypot && honeypot.value) {
-      console.warn('Bot submission blocked via honeypot.');
-      return;
-    }
+    const draft = buildDraft();
+    if (!draft) return;
 
-    const name = nameInput ? nameInput.value.trim() : '';
-    const email = emailInput ? emailInput.value.trim() : '';
-    const role = roleInput ? roleInput.value : 'General Inquiry';
-    const message = messageInput ? messageInput.value.trim() : '';
+    window.location.href = `mailto:${ADDRESS}?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(draft.body)}`;
+    // The page can't tell whether an email app opened, so never claim the message was sent
+    notice.textContent = `Your email app should now show the draft. It isn't sent until you press send there. If nothing opened, use "Copy message" and email it to ${ADDRESS}.`;
+    notice.hidden = false;
+  });
 
-    // Validation
-    if (!name || name.length < 2) {
-      window.showToast('Please enter your full name or company name.', 'error');
-      if (nameInput) nameInput.focus();
-      return;
-    }
-
-    if (!email || !isValidEmail(email)) {
-      window.showToast('Please provide a valid work or personal email address.', 'error');
-      if (emailInput) emailInput.focus();
-      return;
-    }
-
-    if (!message || message.length < 10) {
-      window.showToast('Please write a brief message (at least 10 characters).', 'error');
-      if (messageInput) messageInput.focus();
-      return;
-    }
-
-    // Disable button and indicate sending
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = `<span>⏳ Preparing message...</span>`;
-    }
-
-    // Build mailto URI as secure, reliable fallback for static hosting
-    const cleanName = encodeURIComponent(name);
-    const cleanRole = encodeURIComponent(role);
-    const cleanBody = encodeURIComponent(`Hello Maaz,\n\nName / Organization: ${name}\nInquiry Type: ${role}\nSender Email: ${email}\n\nMessage:\n${message}\n\n---\nSent via https://maazsolkar.github.io`);
-    const mailtoUri = `mailto:solkarmaaz9@gmail.com?subject=${encodeURIComponent(`[https://maazsolkar.github.io] ${role} from ${name}`)}&body=${cleanBody}`;
-
-    setTimeout(() => {
-      // Trigger client default mail client
-      window.location.href = mailtoUri;
-
-      window.showToast('Opening your email client to send to solkarmaaz9@gmail.com!', 'success');
-
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = `<span>✓ Prepared! Click to Reopen</span>`;
-      }
-
-      // Show confirmation banner
-      let confirmBox = document.getElementById('formSuccessNotice');
-      if (!confirmBox) {
-        confirmBox = document.createElement('div');
-        confirmBox.id = 'formSuccessNotice';
-        confirmBox.style.cssText = 'margin-top: 20px; padding: 16px; background: var(--color-success-light); border: 1px solid var(--color-success); border-radius: var(--radius-md); font-size: 0.92rem; color: var(--color-success);';
-        contactForm.appendChild(confirmBox);
-      }
-      confirmBox.innerHTML = `<strong>Thank you, ${sanitize(name)}!</strong><br>Your message was prepared for <strong>solkarmaaz9@gmail.com</strong>. If your email application did not launch automatically, you can directly email <a href="mailto:solkarmaaz9@gmail.com" style="text-decoration: underline; font-weight: bold; color: inherit;">solkarmaaz9@gmail.com</a>.`;
-    }, 400);
+  document.getElementById('copyMessage').addEventListener('click', () => {
+    const draft = buildDraft();
+    if (!draft) return;
+    window.copyToClipboard(`To: ${ADDRESS}\r\nSubject: ${draft.subject}\r\n\r\n${draft.body}`, `Message copied. Paste it into an email to ${ADDRESS}.`);
   });
 
 })();

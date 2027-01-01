@@ -43,6 +43,9 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/images/logo.png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 
+  <!-- Apply the saved theme before first paint -->
+  <script>try { if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}</script>
+
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
@@ -140,7 +143,7 @@
         </a>
 
         <!-- Mobile Hamburger Toggle -->
-        <button class="mobile-toggle" type="button" aria-label="Open Navigation Menu" aria-expanded="false">
+        <button class="mobile-toggle" type="button" aria-controls="mobileDrawer" aria-label="Open Navigation Menu" aria-expanded="false">
           <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -151,7 +154,10 @@
 
   <!-- Mobile Off-Canvas Drawer -->
   <div class="mobile-drawer-backdrop" aria-hidden="true"></div>
-  <aside class="mobile-drawer" aria-label="Mobile Navigation Drawer">
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation Drawer" inert>
+    <button type="button" class="mobile-drawer-close" aria-label="Close menu">
+      <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
     <div style="margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border-subtle);">
       <div style="font-weight: 800; font-size: 1.1rem; color: var(--text-primary);">Maaz Solkar</div>
       <div style="font-size: 0.8rem; color: var(--text-accent);">https://maazsolkar.github.io</div>
@@ -172,46 +178,20 @@
 
     <!-- HERO SECTION -->
     <section class="hero-section" aria-labelledby="heroHeading">
-      <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-content">
         
         <!-- Left: Text & Pitch -->
         <div class="hero-text">
-          <div class="hero-badge-group">
-            <div class="status-indicator">
-              <span class="status-dot"></span>
-              <span>Available for Immediate Hire</span>
-            </div>
-            <span class="badge badge-primary">AZ-900 Certified</span>
-            <span class="badge">AWS Trained</span>
+          <div class="status-indicator">
+            <span class="status-dot"></span>
+            <span>Available now</span>
           </div>
 
-          <h1 id="heroHeading" class="hero-title">
-            Scaling Resilient Systems with <span class="accent-word">Cloud Support</span>, Operations &amp; Linux Administration
-          </h1>
-
-          <!-- Targeted Job Roles -->
-          <div class="hero-role-tags" aria-label="Targeted Job Roles">
-            <span class="hero-role-tag">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 00-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
-              Desktop Support Engineer L2
-            </span>
-            <span class="hero-role-tag">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              Targeting Cloud Support &amp; Operations
-            </span>
-            <span class="hero-role-tag">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/></svg>
-              AWS &amp; Azure (AZ-900)
-            </span>
-            <span class="hero-role-tag">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-              Linux &amp; System Administration
-            </span>
-          </div>
+          <h1 id="heroHeading" class="hero-title">Maaz Solkar</h1>
+          <p class="hero-role">Desktop Support Engineer L2, targeting Cloud Support &amp; Cloud Operations roles</p>
 
           <p class="hero-description">
-            IT infrastructure support professional with <strong>3+ years of enterprise experience</strong> administering Windows environments, identity services, endpoint hardening, and SLA-driven incident resolution (<strong>95%+ SLA</strong>). <strong>Microsoft Azure Fundamentals (AZ-900)</strong> certified with hands-on <strong>VMware multi-VM lab testing, Ubuntu Linux &amp; systemd orchestration, and cloud migration/lab experience</strong> across AWS, Azure, and Google Cloud.
+            3+ years supporting Windows, identity and endpoint security for enterprise teams, with a 95%+ SLA. AZ-900 certified. Based in Pune, open to Mumbai, Hyderabad and remote.
           </p>
 
           <div class="hero-ctas">
@@ -221,8 +201,8 @@
               </svg>
               <span>Download Resume (PDF)</span>
             </a>
-            <a href="projects.html" class="btn btn-secondary btn-lg">
-              <span>Explore Cloud &amp; VM Labs</span>
+            <a href="contact.html" class="btn btn-secondary btn-lg">
+              <span>Contact me</span>
               <svg width="17" height="17" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
               </svg>
@@ -242,18 +222,6 @@
             <span class="terminal-status">ready</span>
           </div>
           <div class="terminal-body">
-            <div class="terminal-line">
-              <span class="terminal-prompt">$</span>
-              <span class="terminal-cmd">whoami --profile</span>
-            </div>
-            <div class="terminal-response">
-              <div><span class="terminal-key">Name:</span> <span class="terminal-val-strong">Maaz Solkar</span></div>
-              <div><span class="terminal-key">Location:</span> <span class="terminal-val">Pune, India</span> (Mumbai, Hyderabad &amp; Remote)</div>
-              <div><span class="terminal-key">Mobile:</span> <span class="terminal-val">+91 8007694048</span></div>
-              <div><span class="terminal-key">Email:</span> <span class="terminal-val">solkarmaaz9@gmail.com</span></div>
-              <div><span class="terminal-key">Web:</span> <span class="terminal-val">maazsolkar.github.io</span></div>
-            </div>
-
             <div class="terminal-line">
               <span class="terminal-prompt">$</span>
               <span class="terminal-cmd">check-competencies --verbose</span>
@@ -305,12 +273,11 @@
     <section class="section-spacing" style="background: var(--bg-secondary); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Core Pillars</span>
           <h2 class="section-title">Engineered for Cloud Support, Security &amp; Reliability</h2>
           <p class="section-description">Combining enterprise Windows identity and endpoint hardening with multi-cloud migration support, Linux automation, and VMware lab testing.</p>
         </div>
 
-        <div class="specializations-grid">
+        <div class="skills-container">
           
           <!-- Pillar 1: Cloud & Migration -->
           <div class="skill-category-card">
@@ -322,65 +289,45 @@
               </div>
               <h3 class="skill-category-title">Cloud &amp; Migration</h3>
             </div>
-            <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 16px;">
+            <p>
               Azure AZ-900 certified, AWS Solutions Architect trained (Attari Classes), and hands-on GCP pipelines plus bidirectional Google Workspace, Microsoft Entra ID &amp; on-premises server migration support.
             </p>
-            <div class="skill-pill-list">
-              <span class="skill-pill">AWS (EC2, S3, VPC, IAM)</span>
-              <span class="skill-pill">Azure (AZ-900)</span>
-              <span class="skill-pill">Entra ID &amp; RBAC</span>
-              <span class="skill-pill">GCP Functions &amp; BigQuery</span>
-              <span class="skill-pill">CloudWatch</span>
-              <span class="skill-pill">Migration Sync</span>
-            </div>
           </div>
 
           <!-- Pillar 2: Identity, Endpoint & Secure Access -->
           <div class="skill-category-card">
             <div class="skill-category-header">
-              <div class="skill-category-icon icon-teal">
+              <div class="skill-category-icon">
                 <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                 </svg>
               </div>
               <h3 class="skill-category-title">Identity, Endpoint &amp; ZTNA</h3>
             </div>
-            <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 16px;">
+            <p>
               Enterprise Active Directory lifecycle &amp; GPO deployment, Microsoft Intune hardening and compliance baselines, CrowdStrike Falcon EDR alert triage, Zscaler (ZIA/ZPA), and Accops HySecure (ZTNA).
             </p>
-            <div class="skill-pill-list">
-              <span class="skill-pill">Active Directory &amp; GPO</span>
-              <span class="skill-pill">Microsoft Intune</span>
-              <span class="skill-pill">CrowdStrike Falcon</span>
-              <span class="skill-pill">Zscaler (ZIA/ZPA)</span>
-              <span class="skill-pill">Accops HySecure</span>
-              <span class="skill-pill">Microsoft 365</span>
-            </div>
           </div>
 
           <!-- Pillar 3: Linux, Virtualization & ITSM Ops -->
           <div class="skill-category-card">
             <div class="skill-category-header">
-              <div class="skill-category-icon icon-amber">
+              <div class="skill-category-icon">
                 <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
                 </svg>
               </div>
               <h3 class="skill-category-title">Linux, VMware &amp; ITSM</h3>
             </div>
-            <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 16px;">
+            <p>
               Ubuntu/Debian administration with systemd services &amp; timers, VMware multi-VM lab validation, PowerShell/Bash/Python/Git scripting, and ServiceNow, SapphireIMS, ManageEngine &amp; Quick Assist support.
             </p>
-            <div class="skill-pill-list">
-              <span class="skill-pill">Ubuntu &amp; systemd</span>
-              <span class="skill-pill">VMware Multi-VM</span>
-              <span class="skill-pill">ServiceNow &amp; SapphireIMS</span>
-              <span class="skill-pill">ManageEngine</span>
-              <span class="skill-pill">PowerShell / Bash</span>
-              <span class="skill-pill">Python &amp; Git Hooks</span>
-            </div>
           </div>
 
+        </div>
+
+        <div class="section-more">
+          <a href="skills.html" class="btn btn-secondary">See all skills</a>
         </div>
       </div>
     </section>
@@ -389,7 +336,6 @@
     <section class="section-spacing">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Technical Projects &amp; Labs</span>
           <h2 class="section-title">Featured Infrastructure &amp; Cloud Projects</h2>
           <p class="section-description">Practical VMware multi-VM labs, automated Ubuntu Linux monitoring stacks, and serverless Google Cloud pipelines.</p>
         </div>
@@ -398,12 +344,17 @@
           
           <!-- Project 1: AD & Multi-VM Testing Lab -->
           <article class="project-card">
-            <div class="project-preview" onclick="openProjectModal('Active Directory & Multi-VM Testing Lab', 'assets/images/ad-lab-arch.svg', '<p><strong>Stack:</strong> VMware, Windows Server, Ubuntu Linux, DNS, GPO.<br><strong>Objective:</strong> Isolated multi-VM environments in VMware to test OS builds, software rollouts, cross-VM connectivity, and AD forest/domain infrastructure.<br><strong>Key Controls:</strong> Forward/reverse DNS zones, OUs, baseline GPOs, Kerberos authentication validation, and recovery snapshots.</p>')">
-              <img src="assets/images/ad-lab-arch.svg" alt="Active Directory and Multi-VM Testing Lab Architecture" loading="lazy">
-              <div class="project-preview-overlay">
-                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
-                <span>Click to View Architecture Diagram</span>
-              </div>
+            <div class="project-preview">
+            <figure class="arch" aria-label="Architecture diagram: Active Directory and multi-VM testing lab">
+              <ol class="arch-flow">
+                <li class="arch-node"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/></svg><strong>Windows Server (DC)</strong><span>AD DS &amp; DNS Server</span><span class="arch-more">Forest / Domain Root</span><span class="arch-more">Kerberos / LDAP / SYSVOL</span></li>
+                <li class="arch-link"><span>GPO / Auth</span></li>
+                <li class="arch-node"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><strong>OU &amp; GPO Hierarchy</strong><span>Identity &amp; Governance</span><span class="arch-more">Security Groups &amp; RBAC</span><span class="arch-more">Baseline Security Policies</span></li>
+                <li class="arch-link"><span>Domain Join</span></li>
+                <li class="arch-node"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/></svg><strong>Client &amp; Test VMs</strong><span>Windows 10 / 11: domain-joined</span><span class="arch-more">Ubuntu Linux: connectivity tests</span><span class="arch-more">GPOs on Windows clients</span></li>
+              </ol>
+              <ul class="arch-notes arch-more"><li>Isolated virtual network with no external routing</li><li>Least-privilege admin delegation</li><li>Regular snapshots before schema updates</li></ul>
+            </figure>
             </div>
             <div class="project-body">
               <div class="project-header-row">
@@ -413,30 +364,26 @@
               <p class="project-desc">
                 Built isolated multi-VM environments in VMware to test OS builds, software rollouts, and cross-VM connectivity; deployed an AD forest/domain with DNS zones, OUs, baseline GPOs, Kerberos validation, and recovery snapshots.
               </p>
-              <div class="project-tech-stack">
-                <span class="project-tech-pill">VMware</span>
-                <span class="project-tech-pill">Windows Server</span>
-                <span class="project-tech-pill">Ubuntu Linux</span>
-                <span class="project-tech-pill">DNS</span>
-                <span class="project-tech-pill">GPO</span>
-              </div>
               <div class="project-actions">
-                <button type="button" class="btn btn-outline btn-sm" onclick="openProjectModal('Active Directory & Multi-VM Testing Lab', 'assets/images/ad-lab-arch.svg', '<p><strong>Stack:</strong> VMware, Windows Server, Ubuntu Linux, DNS, GPO.<br><strong>Details:</strong> Cross-VM connectivity tests, AD forest/domain, DNS zones, Kerberos validation, and recovery snapshots.</p>')">
-                  <span>Architecture Spec</span>
-                </button>
-                <a href="projects.html#ad-lab" class="btn btn-secondary btn-sm">Project Details →</a>
+                <a href="projects.html#ad-lab" class="btn btn-secondary btn-sm">Project details</a>
               </div>
             </div>
           </article>
 
           <!-- Project 2: Self-Hosted Linux Server & Automated Monitoring Stack -->
           <article class="project-card">
-            <div class="project-preview" onclick="openProjectModal('Self-Hosted Linux Server & Automated Monitoring Stack', 'assets/images/local-ai-arch.svg', '<p><strong>Stack:</strong> Ubuntu Linux, systemd, Bash, Git.<br><strong>Objective:</strong> Custom systemd user services and timers managing llama-server and llama-embed with automated Git post-commit indexing.<br><strong>Key Controls:</strong> 15-second thermal polling timer alerting at 90°C CPU/GPU thresholds and custom llm-status Bash diagnostic utility.</p>')">
-              <img src="assets/images/local-ai-arch.svg" alt="Self-Hosted Linux Server and Automated Monitoring Stack Architecture" loading="lazy">
-              <div class="project-preview-overlay">
-                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
-                <span>Click to View Architecture Diagram</span>
-              </div>
+            <div class="project-preview">
+            <figure class="arch arch--host" aria-label="Architecture diagram: Self-hosted Linux server and monitoring stack">
+              <figcaption class="arch-host">Ubuntu Linux host</figcaption>
+              <ol class="arch-flow">
+                <li class="arch-node"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="8" r="2"/><path d="M7 8v8M17 10c0 4-10 2-10 6"/></svg><strong>Git Automation</strong><span>Global post-commit hook</span><span class="arch-more">Automated Repo Indexing</span></li>
+                <li class="arch-link"><span>systemd units</span></li>
+                <li class="arch-node"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg><strong>Inference Services</strong><span>llama-server &amp; llama-embed</span><span class="arch-more">systemd User Orchestration</span><span class="arch-more">Auto-Restart &amp; Logging</span></li>
+                <li class="arch-link"><span>15s Timer</span></li>
+                <li class="arch-node"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1116 0M12 17l4-5"/></svg><strong>Thermal &amp; CLI Ops</strong><span>90°C CPU/GPU Alerting</span><span class="arch-more">llm-status Bash Utility</span></li>
+              </ol>
+              <ul class="arch-notes arch-more"><li>15-second systemd thermal polling timer (90°C threshold)</li><li>Automated Git post-commit indexing</li><li>llm-status health check CLI</li></ul>
+            </figure>
             </div>
             <div class="project-body">
               <div class="project-header-row">
@@ -446,27 +393,17 @@
               <p class="project-desc">
                 Engineered custom systemd user services and timers for llama-server/llama-embed and automated indexing via global Git post-commit hooks, with a 15-second 90°C thermal polling timer and custom <code>llm-status</code> Bash diagnostic utility.
               </p>
-              <div class="project-tech-stack">
-                <span class="project-tech-pill">Ubuntu Linux</span>
-                <span class="project-tech-pill">systemd Timers</span>
-                <span class="project-tech-pill">Bash</span>
-                <span class="project-tech-pill">Git Hooks</span>
-                <span class="project-tech-pill">90°C Alerting</span>
-              </div>
               <div class="project-actions">
-                <button type="button" class="btn btn-outline btn-sm" onclick="openProjectModal('Self-Hosted Linux Server & Automated Monitoring Stack', 'assets/images/local-ai-arch.svg', '<p><strong>Stack:</strong> Ubuntu Linux, systemd, Bash, Git.<br><strong>Details:</strong> Custom user services/timers, Git post-commit indexing, 15s thermal alerts, and llm-status diagnostic CLI.</p>')">
-                  <span>Architecture Spec</span>
-                </button>
-                <a href="projects.html#linux-monitoring" class="btn btn-secondary btn-sm">Project Details →</a>
+                <a href="projects.html#linux-monitoring" class="btn btn-secondary btn-sm">Project details</a>
               </div>
             </div>
           </article>
 
         </div>
 
-        <div style="text-align: center; margin-top: 36px;">
+        <div class="section-more">
           <a href="projects.html" class="btn btn-secondary">
-            <span>View All Projects (Including Serverless GCP Cloud Data Pipelines)</span>
+            <span>View all projects</span>
             <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
           </a>
         </div>
@@ -477,12 +414,11 @@
     <section class="section-spacing" style="background: var(--bg-secondary); border-top: 1px solid var(--border-subtle);">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Enterprise Operations</span>
           <h2 class="section-title">Proven Track Record in Enterprise Environments</h2>
           <p class="section-description">Delivering endpoint hardening, secure access rollouts, cloud migration support, and SLA-driven incident resolution.</p>
         </div>
 
-        <div class="timeline" style="max-width: 820px; margin: 0 auto;">
+        <div class="timeline">
           
           <!-- Role 1: Insight Business Machines -->
           <div class="timeline-item">
@@ -504,13 +440,6 @@
                 <li>Configured <strong>Zscaler</strong> client rollouts/policies alongside <strong>Accops HySecure (ZTNA)</strong> and supported bidirectional cloud migration between Google Workspace, Microsoft Entra ID, and on-premises servers.</li>
                 <li>Triaged <strong>CrowdStrike Falcon</strong> alerts and administered Active Directory lifecycle, GPOs, remote domain joins, static IP, and DNS-cache troubleshooting.</li>
               </ul>
-              <div class="timeline-tags">
-                <span class="timeline-tag">ServiceNow &amp; SapphireIMS</span>
-                <span class="timeline-tag">Intune &amp; Entra ID</span>
-                <span class="timeline-tag">Zscaler &amp; Accops</span>
-                <span class="timeline-tag">CrowdStrike EDR</span>
-                <span class="timeline-tag">Cloud Migration</span>
-              </div>
             </div>
           </div>
 
@@ -532,20 +461,14 @@
                 <li>Delivered enterprise infrastructure and remote support for 80+ users using <strong>ManageEngine</strong> covering OS imaging, workstation deployment, and Active Directory domain integration.</li>
                 <li>Diagnosed LAN/Wi-Fi connectivity, corporate VPN access, and print-server queue failures; maintained hardware/software asset inventories for compliance tracking.</li>
               </ul>
-              <div class="timeline-tags">
-                <span class="timeline-tag">ManageEngine</span>
-                <span class="timeline-tag">OS Imaging</span>
-                <span class="timeline-tag">Active Directory</span>
-                <span class="timeline-tag">LAN / Wi-Fi / VPN</span>
-              </div>
             </div>
           </div>
 
         </div>
 
-        <div style="text-align: center; margin-top: 36px;">
+        <div class="section-more">
           <a href="experience.html" class="btn btn-outline">
-            <span>Explore Complete Career Timeline (Including Real Infotechnologies) →</span>
+            <span>View full work history</span>
           </a>
         </div>
       </div>
@@ -553,14 +476,13 @@
 
     <!-- CALL TO ACTION / ATS RESUME DOWNLOAD -->
     <section class="section-spacing cta-band">
-      <div class="container" style="max-width: 760px;">
-        <span class="section-eyebrow">Immediate Joiner</span>
-        <h2 style="font-size: 2.2rem; margin-bottom: 16px;">Ready to Strengthen Your Cloud Support &amp; Operations Team</h2>
-        <p style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 32px;">
+      <div class="container">
+        <h2>Ready to Strengthen Your Cloud Support &amp; Operations Team</h2>
+        <p>
           Targeting immediate-joiner <strong>Cloud Support Engineer, Cloud Operations, and System Administrator</strong> roles. Based in <strong>Pune, India</strong> — open to Mumbai, Hyderabad &amp; Remote.
         </p>
 
-        <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 16px;">
+        <div class="cta-actions">
           <a href="assets/docs/Maaz_Solkar_Cloud_Operations_Resume.pdf" download class="btn btn-primary btn-lg">
             <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
             <span>Download Resume (PDF)</span>
@@ -577,17 +499,6 @@
     </section>
 
   </main>
-
-  <!-- Global Project Architecture Modal Container -->
-  <div class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h3 id="modalTitle" class="modal-title">Architecture Diagram</h3>
-        <button type="button" class="modal-close-btn" aria-label="Close modal">✕</button>
-      </div>
-      <div class="modal-body"></div>
-    </div>
-  </div>
 
   <!-- Back to Top Button -->
   <button type="button" class="back-to-top" aria-label="Scroll to top of page">
@@ -629,7 +540,7 @@
             <li><a href="skills.html" class="footer-link">Technical Skills Matrix</a></li>
             <li><a href="resume.html" class="footer-link">Resume</a></li>
             <li><a href="assets/docs/Maaz_Solkar_Cloud_Operations_Resume.pdf" download class="footer-link">Download Resume (PDF)</a></li>
-            <li><a href="https://linkedin.com/in/maaz-solkar" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn Profile ↗</a></li>
+            <li><a href="https://linkedin.com/in/maaz-solkar" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn Profile</a></li>
           </ul>
         </div>
 
@@ -640,7 +551,7 @@
             <li><a href="mailto:solkarmaaz9@gmail.com" class="footer-link">solkarmaaz9@gmail.com</a></li>
             <li><a href="https://maazsolkar.github.io" class="footer-link">https://maazsolkar.github.io</a></li>
             <li><span style="font-size: 0.85rem; color: var(--text-muted);">Pune, India (Mumbai / Hyd / Remote)</span></li>
-            <li><a href="contact.html" class="footer-link">Send Message →</a></li>
+            <li><a href="contact.html" class="footer-link">Send Message</a></li>
           </ul>
         </div>
       </div>

@@ -30,6 +30,10 @@
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/images/logo.png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <!-- Apply the saved theme before first paint -->
+  <script>try { if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}</script>
+
+  <!-- Stylesheets -->
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/print.css" media="print">
@@ -80,7 +84,7 @@
           <span>Resume PDF</span>
         </a>
 
-        <button class="mobile-toggle" type="button" aria-label="Open Navigation Menu" aria-expanded="false">
+        <button class="mobile-toggle" type="button" aria-controls="mobileDrawer" aria-label="Open Navigation Menu" aria-expanded="false">
           <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
@@ -89,7 +93,10 @@
 
   <!-- Mobile Drawer -->
   <div class="mobile-drawer-backdrop" aria-hidden="true"></div>
-  <aside class="mobile-drawer" aria-label="Mobile Navigation Drawer">
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation Drawer" inert>
+    <button type="button" class="mobile-drawer-close" aria-label="Close menu">
+      <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
     <div style="margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border-subtle);">
       <div style="font-weight: 800; font-size: 1.1rem; color: var(--text-primary);">Maaz Solkar</div>
       <div style="font-size: 0.8rem; color: var(--text-accent);">https://maazsolkar.github.io</div>
@@ -110,32 +117,29 @@
     <div class="container">
       
       <div class="section-header">
-        <span class="section-eyebrow">Technical Projects &amp; Labs</span>
         <h1 class="section-title">Hands-On Implementations &amp; Architecture Specs</h1>
         <p class="section-description">
-          Practical cloud, VMware multi-VM Active Directory, and Ubuntu Linux automation labs. Click any diagram to inspect the full architecture spec.
+          Practical cloud, VMware multi-VM Active Directory, and Ubuntu Linux automation labs. Open any project to see its full diagram.
         </p>
       </div>
 
-      <!-- Filter Tabs -->
-      <div class="filter-tabs" data-filter-group=".project-card">
-        <button type="button" class="filter-tab active" data-filter="all">All Projects (4)</button>
-        <button type="button" class="filter-tab" data-filter="identity">Identity &amp; Multi-VM (1)</button>
-        <button type="button" class="filter-tab" data-filter="linux">Linux &amp; Monitoring (1)</button>
-        <button type="button" class="filter-tab" data-filter="serverless">Cloud Data Pipelines (2)</button>
-      </div>
 
       <!-- Projects Grid -->
       <div class="projects-grid">
 
         <!-- 1. Active Directory & Multi-VM Testing Lab -->
-        <article id="ad-lab" class="project-card" data-category="identity">
-          <div class="project-preview" onclick="openProjectModal('Active Directory & Multi-VM Testing Lab', 'assets/images/ad-lab-arch.svg', '<div style=\'line-height: 1.6; font-size: 0.95rem;\'><p><strong>Stack:</strong> VMware, Windows Server, Ubuntu Linux, DNS, GPO.</p><p><strong>Core Objectives:</strong> Isolated multi-VM testing environments in VMware to validate OS builds, software rollouts, cross-VM connectivity, and enterprise directory services.</p><ul><li>Deployed AD forest/domain with forward and reverse DNS zones.</li><li>Provisioned OUs, security groups, and baseline GPOs.</li><li>Validated Kerberos authentication and documented recovery snapshots.</li></ul></div>')">
-            <img src="assets/images/ad-lab-arch.svg" alt="Active Directory and Multi-VM Testing Lab Architecture" loading="lazy">
-            <div class="project-preview-overlay">
-              <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
-              <span>Click to Expand Architecture Spec</span>
-            </div>
+        <article id="ad-lab" class="project-card">
+          <div class="project-preview">
+            <figure class="arch" aria-label="Architecture diagram: Active Directory and multi-VM testing lab">
+              <ol class="arch-flow">
+                <li class="arch-node"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/></svg><strong>Windows Server (DC)</strong><span>AD DS &amp; DNS Server</span><span class="arch-more">Forest / Domain Root</span><span class="arch-more">Kerberos / LDAP / SYSVOL</span></li>
+                <li class="arch-link"><span>GPO / Auth</span></li>
+                <li class="arch-node"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><strong>OU &amp; GPO Hierarchy</strong><span>Identity &amp; Governance</span><span class="arch-more">Security Groups &amp; RBAC</span><span class="arch-more">Baseline Security Policies</span></li>
+                <li class="arch-link"><span>Domain Join</span></li>
+                <li class="arch-node"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/></svg><strong>Client &amp; Test VMs</strong><span>Windows 10 / 11: domain-joined</span><span class="arch-more">Ubuntu Linux: connectivity tests</span><span class="arch-more">GPOs on Windows clients</span></li>
+              </ol>
+              <ul class="arch-notes arch-more"><li>Isolated virtual network with no external routing</li><li>Least-privilege admin delegation</li><li>Regular snapshots before schema updates</li></ul>
+            </figure>
           </div>
           <div class="project-body">
             <div class="project-header-row">
@@ -145,9 +149,9 @@
             <p class="project-desc">
               Built isolated multi-VM environments in VMware to test OS builds, software rollouts, and cross-VM connectivity; deployed an AD forest/domain with forward/reverse DNS zones, OUs, security groups, baseline GPOs, Kerberos validation, and recovery snapshots.
             </p>
-            <div style="background: var(--bg-tertiary); padding: 14px; border-radius: var(--radius-md); margin-bottom: 16px; font-size: 0.88rem; border: 1px solid var(--border-subtle);">
+            <div class="project-controls">
               <strong>Key Lab Controls:</strong>
-              <ul style="margin-left: 18px; margin-top: 6px; color: var(--text-secondary);">
+              <ul>
                 <li>Multi-VM testing across Windows Server &amp; Ubuntu Linux in VMware</li>
                 <li>Forward/reverse DNS zones, OU delegation &amp; baseline GPOs</li>
                 <li>Kerberos authentication verification &amp; recovery snapshots</li>
@@ -161,21 +165,26 @@
               <span class="project-tech-pill">GPO</span>
             </div>
             <div class="project-actions">
-              <button type="button" class="btn btn-primary btn-sm" onclick="openProjectModal('Active Directory & Multi-VM Testing Lab', 'assets/images/ad-lab-arch.svg', '<div style=\'line-height: 1.6; font-size: 0.95rem;\'><p><strong>Stack:</strong> VMware, Windows Server, Ubuntu Linux, DNS, GPO.</p><p><strong>Details:</strong> Isolated multi-VM testing of OS builds, software rollouts, cross-VM connectivity, AD forest/domain, DNS zones, Kerberos auth, and recovery snapshots.</p></div>')">
-                <span>View Architecture Spec</span>
-              </button>
+              <button type="button" class="btn btn-secondary btn-sm" data-open-diagram>View full diagram</button>
             </div>
           </div>
+          <template class="project-spec"><p><strong>Stack:</strong> VMware, Windows Server, Ubuntu Linux, DNS, GPO.</p><p><strong>Core Objectives:</strong> Isolated multi-VM testing environments in VMware to validate OS builds, software rollouts, cross-VM connectivity, and enterprise directory services.</p><ul><li>Deployed AD forest/domain with forward and reverse DNS zones.</li><li>Provisioned OUs, security groups, and baseline GPOs.</li><li>Validated Kerberos authentication and documented recovery snapshots.</li></ul></template>
         </article>
 
         <!-- 2. Self-Hosted Linux Server & Automated Monitoring Stack -->
-        <article id="linux-monitoring" class="project-card" data-category="linux">
-          <div class="project-preview" onclick="openProjectModal('Self-Hosted Linux Server & Automated Monitoring Stack', 'assets/images/local-ai-arch.svg', '<div style=\'line-height: 1.6; font-size: 0.95rem;\'><p><strong>Stack:</strong> Ubuntu Linux, systemd (services &amp; timers), Bash, Git hooks.</p><p><strong>Core Objectives:</strong> Reliable local inference operations and automated health monitoring on Ubuntu Linux.</p><ul><li>Engineered custom systemd user services and timers for llama-server and llama-embed.</li><li>Automated repository indexing via global Git post-commit hooks.</li><li>Built a 15-second thermal polling timer alerting at 90°C CPU/GPU thresholds.</li><li>Created the custom llm-status Bash diagnostic utility for rapid health checks.</li></ul></div>')">
-            <img src="assets/images/local-ai-arch.svg" alt="Self-Hosted Linux Server and Automated Monitoring Stack Architecture" loading="lazy">
-            <div class="project-preview-overlay">
-              <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
-              <span>Click to Expand Architecture Spec</span>
-            </div>
+        <article id="linux-monitoring" class="project-card">
+          <div class="project-preview">
+            <figure class="arch arch--host" aria-label="Architecture diagram: Self-hosted Linux server and monitoring stack">
+              <figcaption class="arch-host">Ubuntu Linux host</figcaption>
+              <ol class="arch-flow">
+                <li class="arch-node"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="8" r="2"/><path d="M7 8v8M17 10c0 4-10 2-10 6"/></svg><strong>Git Automation</strong><span>Global post-commit hook</span><span class="arch-more">Automated Repo Indexing</span></li>
+                <li class="arch-link"><span>systemd units</span></li>
+                <li class="arch-node"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg><strong>Inference Services</strong><span>llama-server &amp; llama-embed</span><span class="arch-more">systemd User Orchestration</span><span class="arch-more">Auto-Restart &amp; Logging</span></li>
+                <li class="arch-link"><span>15s Timer</span></li>
+                <li class="arch-node"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1116 0M12 17l4-5"/></svg><strong>Thermal &amp; CLI Ops</strong><span>90°C CPU/GPU Alerting</span><span class="arch-more">llm-status Bash Utility</span></li>
+              </ol>
+              <ul class="arch-notes arch-more"><li>15-second systemd thermal polling timer (90°C threshold)</li><li>Automated Git post-commit indexing</li><li>llm-status health check CLI</li></ul>
+            </figure>
           </div>
           <div class="project-body">
             <div class="project-header-row">
@@ -185,9 +194,9 @@
             <p class="project-desc">
               Engineered custom systemd user services and timers to manage local inference servers (llama-server, llama-embed) and automated repository indexing via global Git post-commit hooks; built a 15-second thermal polling timer alerting at 90°C CPU/GPU thresholds and a custom <code>llm-status</code> Bash diagnostic utility.
             </p>
-            <div style="background: var(--bg-tertiary); padding: 14px; border-radius: var(--radius-md); margin-bottom: 16px; font-size: 0.88rem; border: 1px solid var(--border-subtle);">
+            <div class="project-controls">
               <strong>Key Operational Controls:</strong>
-              <ul style="margin-left: 18px; margin-top: 6px; color: var(--text-secondary);">
+              <ul>
                 <li>15-second systemd thermal polling timer alerting at 90°C CPU/GPU thresholds</li>
                 <li>Global Git post-commit hooks automating repository indexing</li>
                 <li>Custom <code>llm-status</code> Bash CLI utility for real-time diagnostics</li>
@@ -201,21 +210,25 @@
               <span class="project-tech-pill">Thermal Alerting</span>
             </div>
             <div class="project-actions">
-              <button type="button" class="btn btn-primary btn-sm" onclick="openProjectModal('Self-Hosted Linux Server & Automated Monitoring Stack', 'assets/images/local-ai-arch.svg', '<div style=\'line-height: 1.6; font-size: 0.95rem;\'><p><strong>Stack:</strong> Ubuntu Linux, systemd, Bash, Git.</p><p><strong>Details:</strong> Managed llama-server and llama-embed via systemd user units, automated indexing with Git post-commit hooks, 15s thermal timer (90°C alerts), and llm-status diagnostic CLI.</p></div>')">
-                <span>View Architecture Spec</span>
-              </button>
+              <button type="button" class="btn btn-secondary btn-sm" data-open-diagram>View full diagram</button>
             </div>
           </div>
+          <template class="project-spec"><p><strong>Stack:</strong> Ubuntu Linux, systemd (services &amp; timers), Bash, Git hooks.</p><p><strong>Core Objectives:</strong> Reliable local inference operations and automated health monitoring on Ubuntu Linux.</p><ul><li>Engineered custom systemd user services and timers for llama-server and llama-embed.</li><li>Automated repository indexing via global Git post-commit hooks.</li><li>Built a 15-second thermal polling timer alerting at 90°C CPU/GPU thresholds.</li><li>Created the custom llm-status Bash diagnostic utility for rapid health checks.</li></ul></template>
         </article>
 
         <!-- 3. GCP Weather Logger -->
-        <article id="gcp-weather" class="project-card" data-category="serverless">
-          <div class="project-preview" onclick="openProjectModal('Serverless Weather Data Ingestion Pipeline', 'assets/images/gcp-weather-arch.svg', '<div style=\'line-height: 1.6; font-size: 0.95rem;\'><p><strong>Stack:</strong> Google Cloud Functions, BigQuery, Cloud IAM, Python, REST APIs.</p><p><strong>Core Objectives:</strong> Event-driven ETL pipeline with payload validation, partitioned BigQuery tables, Cloud Logging, and least-privilege service-account IAM roles.</p></div>')">
-            <img src="assets/images/gcp-weather-arch.svg" alt="GCP Weather Data Pipeline Architecture" loading="lazy">
-            <div class="project-preview-overlay">
-              <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
-              <span>Click to Expand Architecture Spec</span>
-            </div>
+        <article id="gcp-weather" class="project-card">
+          <div class="project-preview">
+            <figure class="arch" aria-label="Architecture diagram: Serverless weather data pipeline">
+              <ol class="arch-flow">
+                <li class="arch-node"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 01-.5-7.97A5.5 5.5 0 0117 9.5 4.25 4.25 0 0117 18z"/></svg><strong>External Weather API</strong><span>REST HTTP Endpoint</span><span class="arch-more">Rate Limited / Auth Key</span><span class="arch-more">JSON Payload</span></li>
+                <li class="arch-link"><span>HTTP GET</span></li>
+                <li class="arch-node"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><strong>Cloud Functions</strong><span>Python 3 Runtime</span><span class="arch-more">Schema Validation &amp; ETL</span><span class="arch-more">IAM Service Account Auth</span></li>
+                <li class="arch-link"><span>Insert All / Streaming</span></li>
+                <li class="arch-node"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg><strong>Google BigQuery</strong><span>Time-Partitioned Tables</span><span class="arch-more">Analytics Warehouse</span><span class="arch-more">SQL Analytics &amp; Reports</span></li>
+              </ol>
+              <ul class="arch-notes arch-more"><li>Zero hardcoded credentials (Secret Manager / Env vars)</li><li>Cloud Logging for error diagnostics</li><li>BigQuery schema validation</li></ul>
+            </figure>
           </div>
           <div class="project-body">
             <div class="project-header-row">
@@ -225,9 +238,9 @@
             <p class="project-desc">
               Event-driven serverless ETL pipeline in Python on Google Cloud Functions that validates external REST API weather feeds and loads structured records into partitioned BigQuery tables with Cloud Logging and least-privilege IAM.
             </p>
-            <div style="background: var(--bg-tertiary); padding: 14px; border-radius: var(--radius-md); margin-bottom: 16px; font-size: 0.88rem; border: 1px solid var(--border-subtle);">
+            <div class="project-controls">
               <strong>Key Operational Controls:</strong>
-              <ul style="margin-left: 18px; margin-top: 6px; color: var(--text-secondary);">
+              <ul>
                 <li>Least-privilege service-account Cloud IAM roles</li>
                 <li>Partitioned BigQuery tables for cost-efficient querying</li>
                 <li>Payload validation and Cloud Logging error diagnostics</li>
@@ -241,21 +254,25 @@
               <span class="project-tech-pill">REST APIs</span>
             </div>
             <div class="project-actions">
-              <button type="button" class="btn btn-primary btn-sm" onclick="openProjectModal('Serverless Weather Data Ingestion Pipeline', 'assets/images/gcp-weather-arch.svg', '<div style=\'line-height: 1.6; font-size: 0.95rem;\'><p><strong>Stack:</strong> Google Cloud Functions, BigQuery, Cloud IAM, Python, REST APIs.</p><p><strong>Details:</strong> Automated ETL ingestion with schema normalization, payload validation, partitioned BigQuery tables, and Cloud Logging.</p></div>')">
-                <span>View Architecture Spec</span>
-              </button>
+              <button type="button" class="btn btn-secondary btn-sm" data-open-diagram>View full diagram</button>
             </div>
           </div>
+          <template class="project-spec"><p><strong>Stack:</strong> Google Cloud Functions, BigQuery, Cloud IAM, Python, REST APIs.</p><p><strong>Core Objectives:</strong> Event-driven ETL pipeline with payload validation, partitioned BigQuery tables, Cloud Logging, and least-privilege service-account IAM roles.</p></template>
         </article>
 
         <!-- 4. IP Geo Location Logger -->
-        <article id="ip-geo" class="project-card" data-category="serverless">
-          <div class="project-preview" onclick="openProjectModal('IP Geolocation Audit Logging Pipeline', 'assets/images/ip-geo-arch.svg', '<div style=\'line-height: 1.6; font-size: 0.95rem;\'><p><strong>Stack:</strong> Google Cloud Functions, BigQuery, Cloud IAM, Python, REST APIs.</p><p><strong>Core Objectives:</strong> Serverless event-driven IP geolocation audit logging pipeline with payload validation, partitioned BigQuery storage, Cloud Logging, and least-privilege service-account IAM roles.</p></div>')">
-            <img src="assets/images/ip-geo-arch.svg" alt="IP Geolocation Pipeline Architecture" loading="lazy">
-            <div class="project-preview-overlay">
-              <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
-              <span>Click to Expand Architecture Spec</span>
-            </div>
+        <article id="ip-geo" class="project-card">
+          <div class="project-preview">
+            <figure class="arch" aria-label="Architecture diagram: IP geolocation audit logging pipeline">
+              <ol class="arch-flow">
+                <li class="arch-node"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17"/></svg><strong>Client Traffic</strong><span>Incoming IP Requests</span><span class="arch-more">HTTP Header Extraction</span><span class="arch-more">Raw IP Payload</span></li>
+                <li class="arch-link"><span>Trigger Hook</span></li>
+                <li class="arch-node"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><strong>Python Ingestion</strong><span>Cloud Functions v2</span><span class="arch-more">Geo Resolution &amp; Schema</span><span class="arch-more">IAM Service Role Security</span></li>
+                <li class="arch-link"><span>Structured Append</span></li>
+                <li class="arch-node"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg><strong>BigQuery Audit Log</strong><span>Partitioned Dataset</span><span class="arch-more">Geo Latitude/Longitude</span><span class="arch-more">Threat &amp; Traffic Trends</span></li>
+              </ol>
+              <ul class="arch-notes arch-more"><li>Payload validation for malformed requests</li><li>Least-privilege service-account IAM</li><li>Cloud Logging for error diagnostics</li></ul>
+            </figure>
           </div>
           <div class="project-body">
             <div class="project-header-row">
@@ -265,9 +282,9 @@
             <p class="project-desc">
               Event-driven serverless pipeline that resolves IP geolocation attributes via external REST APIs, validates incoming payloads, and stores structured audit records in partitioned BigQuery tables with Cloud Logging and least-privilege IAM.
             </p>
-            <div style="background: var(--bg-tertiary); padding: 14px; border-radius: var(--radius-md); margin-bottom: 16px; font-size: 0.88rem; border: 1px solid var(--border-subtle);">
+            <div class="project-controls">
               <strong>Key Operational Controls:</strong>
-              <ul style="margin-left: 18px; margin-top: 6px; color: var(--text-secondary);">
+              <ul>
                 <li>Input validation for malformed requests</li>
                 <li>Least-privilege service-account IAM access</li>
                 <li>Structured Cloud Logging for error diagnostics</li>
@@ -281,11 +298,10 @@
               <span class="project-tech-pill">REST APIs</span>
             </div>
             <div class="project-actions">
-              <button type="button" class="btn btn-primary btn-sm" onclick="openProjectModal('IP Geolocation Audit Logging Pipeline', 'assets/images/ip-geo-arch.svg', '<div style=\'line-height: 1.6; font-size: 0.95rem;\'><p><strong>Stack:</strong> Google Cloud Functions, BigQuery, Cloud IAM, Python, REST APIs.</p><p><strong>Details:</strong> Event-driven geolocation lookup and audit logger with strict payload validation and BigQuery partitioning.</p></div>')">
-                <span>View Architecture Spec</span>
-              </button>
+              <button type="button" class="btn btn-secondary btn-sm" data-open-diagram>View full diagram</button>
             </div>
           </div>
+          <template class="project-spec"><p><strong>Stack:</strong> Google Cloud Functions, BigQuery, Cloud IAM, Python, REST APIs.</p><p><strong>Core Objectives:</strong> Serverless event-driven IP geolocation audit logging pipeline with payload validation, partitioned BigQuery storage, Cloud Logging, and least-privilege service-account IAM roles.</p></template>
         </article>
 
       </div>
@@ -293,16 +309,16 @@
     </div>
   </main>
 
-  <!-- Global Modal Container -->
-  <div class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h3 id="modalTitle" class="modal-title">Architecture Diagram</h3>
-        <button type="button" class="modal-close-btn" aria-label="Close modal">✕</button>
-      </div>
-      <div class="modal-body"></div>
+  <!-- Full diagram dialog -->
+  <dialog class="arch-dialog" aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <h2 id="modalTitle" class="modal-title">Architecture diagram</h2>
+      <button type="button" class="modal-close-btn" aria-label="Close diagram">
+        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </div>
-  </div>
+    <div class="modal-body"></div>
+  </dialog>
 
   <!-- Footer -->
   <footer class="site-footer" role="contentinfo">
@@ -332,7 +348,7 @@
             <li><a href="skills.html" class="footer-link">Skills Matrix</a></li>
             <li><a href="resume.html" class="footer-link">Resume</a></li>
             <li><a href="assets/docs/Maaz_Solkar_Cloud_Operations_Resume.pdf" download class="footer-link">Download Resume (PDF)</a></li>
-            <li><a href="https://linkedin.com/in/maaz-solkar" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn Profile ↗</a></li>
+            <li><a href="https://linkedin.com/in/maaz-solkar" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn Profile</a></li>
           </ul>
         </div>
 
@@ -342,7 +358,7 @@
             <li><a href="tel:+918007694048" class="footer-link">+91 8007694048</a></li>
             <li><a href="mailto:solkarmaaz9@gmail.com" class="footer-link">solkarmaaz9@gmail.com</a></li>
             <li><a href="https://maazsolkar.github.io" class="footer-link">https://maazsolkar.github.io</a></li>
-            <li><a href="contact.html" class="footer-link">Send Message →</a></li>
+            <li><a href="contact.html" class="footer-link">Send Message</a></li>
           </ul>
         </div>
       </div>
@@ -357,6 +373,5 @@
   </footer>
 
   <script src="js/main.js"></script>
-  <script src="js/filters.js"></script>
 </body>
 </html>

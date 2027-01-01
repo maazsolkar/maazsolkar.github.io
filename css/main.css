@@ -279,6 +279,19 @@ p code, li code {
   border-radius: 4px;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[hidden] { display: none !important; }
+
+.section-more { margin-top: 32px; }
+
 /* Semantic Color Utilities */
 .text-danger { color: var(--color-danger); }
 .text-success { color: var(--color-success); }
@@ -346,20 +359,8 @@ p code, li code {
 }
 
 .section-header {
-  text-align: center;
   max-width: 68ch;
-  margin: 0 auto 44px auto;
-}
-
-.section-eyebrow {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--text-accent);
-  margin-bottom: 12px;
+  margin: 0 0 36px;
 }
 
 .section-header .section-title {
@@ -402,7 +403,7 @@ p code, li code {
   background: var(--color-primary-hover);
   color: #ffffff;
   transform: translateY(-1px);
-  box-shadow: 0 10px 20px -8px rgba(15, 118, 110, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 [data-theme="dark"] .btn-primary:hover {
   color: #ffffff;
@@ -602,7 +603,8 @@ p code, li code {
   .contact-form-card,
   .ats-hero-box,
   .ats-resume-paper,
-  .hero-card {
+  .hero-card,
+  .arch-node {
     border: 1px solid CanvasText;
   }
   .btn-primary {
@@ -619,5 +621,23 @@ p code, li code {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Comfortable touch targets on phones and tablets */
+@media (max-width: 1024px), (pointer: coarse) {
+  .btn,
+  .btn-sm,
+  .filter-tab {
+    min-block-size: 44px;
+  }
+  /* Standalone links inside cards and the resume header */
+  .story-grid aside a:not(.btn),
+  .ats-paper-contact a,
+  .cert-details a {
+    display: inline-flex !important;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 0 !important;
   }
 }
