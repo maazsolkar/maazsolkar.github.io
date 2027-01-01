@@ -10,7 +10,6 @@
   const themeToggleBtns = document.querySelectorAll('.theme-toggle-btn');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
-  let lastModalTrigger = null;
 
   function applyTheme(theme, persist = false) {
     const resolved = theme === 'light' ? 'light' : 'dark';
@@ -96,41 +95,32 @@
   const mobileDrawer = document.querySelector('.mobile-drawer');
   const mobileBackdrop = document.querySelector('.mobile-drawer-backdrop');
 
-  function openMobileNav() {
-    if (mobileDrawer && mobileBackdrop) {
-      mobileDrawer.classList.add('open');
-      mobileBackdrop.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'true');
-    }
+  const mobileClose = document.querySelector('.mobile-drawer-close');
+  // Everything behind the open menu, so keyboard and screen readers stay inside it
+  const pageRegions = document.querySelectorAll('.site-header, main, .site-footer, .back-to-top');
+
+  function setMobileNav(open) {
+    if (!mobileDrawer || !mobileBackdrop) return;
+    if (mobileDrawer.classList.contains('open') === open) return;
+    mobileDrawer.classList.toggle('open', open);
+    mobileBackdrop.classList.toggle('open', open);
+    mobileDrawer.inert = !open;
+    pageRegions.forEach(el => { el.inert = open; });
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (mobileToggle) mobileToggle.setAttribute('aria-expanded', String(open));
+    const target = open ? mobileClose : mobileToggle;
+    if (target) target.focus();
   }
 
-  function closeMobileNav() {
-    if (mobileDrawer && mobileBackdrop) {
-      mobileDrawer.classList.remove('open');
-      mobileBackdrop.classList.remove('open');
-      document.body.style.overflow = '';
-      if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
-    }
-  }
-
-  if (mobileToggle) {
-    mobileToggle.addEventListener('click', () => {
-      const isOpen = mobileDrawer && mobileDrawer.classList.contains('open');
-      if (isOpen) closeMobileNav();
-      else openMobileNav();
-    });
-  }
-
-  if (mobileBackdrop) {
-    mobileBackdrop.addEventListener('click', closeMobileNav);
-  }
-
+  if (mobileToggle) mobileToggle.addEventListener('click', () => setMobileNav(true));
+  if (mobileClose) mobileClose.addEventListener('click', () => setMobileNav(false));
+  if (mobileBackdrop) mobileBackdrop.addEventListener('click', () => setMobileNav(false));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeMobileNav();
-      closeModal();
-    }
+    if (e.key === 'Escape') setMobileNav(false);
+  });
+  // The menu button disappears above this width, so close the menu with it
+  window.matchMedia('(min-width: 1025px)').addEventListener('change', (e) => {
+    if (e.matches) setMobileNav(false);
   });
 
   // 4. Global Accessible Toast Notification System (Crisp SVG Icons)
@@ -183,7 +173,7 @@
     document.body.appendChild(input);
     input.select();
     try {
-      document.execCommand('copy');
+      if (!document.execCommand('copy')) throw new Error('copy refused');
       showToast(successMsg, 'success');
     } catch (e) {
       showToast('Could not copy automatically. Please copy manually.', 'error');
@@ -191,44 +181,34 @@
     document.body.removeChild(input);
   }
 
-  // 6. Project Architecture Diagram Modal (with Focus Management)
-  const modalBackdrop = document.querySelector('.modal-backdrop');
-  const modalTitle = document.querySelector('.modal-title');
-  const modalBody = document.querySelector('.modal-body');
-  const modalCloseBtn = document.querySelector('.modal-close-btn');
+  // 6. Full project diagram (native dialog keeps focus inside and returns it on close)
+  const diagramDialog = document.querySelector('.arch-dialog');
+  if (diagramDialog) {
+    const dialogTitle = diagramDialog.querySelector('.modal-title');
+    const dialogBody = diagramDialog.querySelector('.modal-body');
 
-  window.openProjectModal = function (title, imgSrc, detailsHtml) {
-    if (!modalBackdrop || !modalBody) return;
-    lastModalTrigger = document.activeElement;
-    if (modalTitle) modalTitle.textContent = title;
-    modalBody.innerHTML = `
-      <div style="text-align: center; margin-bottom: 18px;">
-        <img src="${imgSrc}" alt="${title} Architecture Diagram" style="width: 100%; max-height: 480px; object-fit: contain; background: #0c1322; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.25);">
-      </div>
-      <div class="modal-spec">${detailsHtml || ''}</div>
-    `;
-    modalBackdrop.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    if (modalCloseBtn) modalCloseBtn.focus();
-  };
+    document.querySelectorAll('[data-open-diagram]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.project-card');
+        const diagram = card.querySelector('.arch').cloneNode(true);
+        diagram.classList.add('arch--full');
+        const spec = document.createElement('div');
+        spec.className = 'modal-spec';
+        spec.append(card.querySelector('.project-spec').content.cloneNode(true));
+        dialogTitle.textContent = card.querySelector('.project-title').textContent;
+        dialogBody.replaceChildren(diagram, spec);
+        document.body.style.overflow = 'hidden';
+        diagramDialog.showModal();
+        dialogBody.scrollTop = 0;
+      });
+    });
 
-  window.closeModal = function () {
-    if (modalBackdrop && modalBackdrop.classList.contains('open')) {
-      modalBackdrop.classList.remove('open');
+    diagramDialog.querySelector('.modal-close-btn').addEventListener('click', () => diagramDialog.close());
+    diagramDialog.addEventListener('click', (e) => {
+      if (e.target === diagramDialog) diagramDialog.close();
+    });
+    diagramDialog.addEventListener('close', () => {
       document.body.style.overflow = '';
-      if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
-        lastModalTrigger.focus();
-        lastModalTrigger = null;
-      }
-    }
-  };
-
-  if (modalCloseBtn) {
-    modalCloseBtn.addEventListener('click', closeModal);
-  }
-  if (modalBackdrop) {
-    modalBackdrop.addEventListener('click', (e) => {
-      if (e.target === modalBackdrop) closeModal();
     });
   }
 

@@ -30,6 +30,10 @@
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/images/logo.png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <!-- Apply the saved theme before first paint -->
+  <script>try { if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}</script>
+
+  <!-- Stylesheets -->
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/print.css" media="print">
@@ -112,7 +116,7 @@
           <span>Resume PDF</span>
         </a>
 
-        <button class="mobile-toggle" type="button" aria-label="Open Navigation Menu" aria-expanded="false">
+        <button class="mobile-toggle" type="button" aria-controls="mobileDrawer" aria-label="Open Navigation Menu" aria-expanded="false">
           <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
@@ -121,7 +125,10 @@
 
   <!-- Mobile Drawer -->
   <div class="mobile-drawer-backdrop" aria-hidden="true"></div>
-  <aside class="mobile-drawer" aria-label="Mobile Navigation Drawer">
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation Drawer" inert>
+    <button type="button" class="mobile-drawer-close" aria-label="Close menu">
+      <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
     <div style="margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border-subtle);">
       <div style="font-weight: 800; font-size: 1.1rem; color: var(--text-primary);">Maaz Solkar</div>
       <div style="font-size: 0.8rem; color: var(--text-accent);">https://maazsolkar.github.io</div>
@@ -142,7 +149,6 @@
     <div class="container">
       
       <div class="section-header">
-        <span class="section-eyebrow">Professional History</span>
         <h1 class="section-title">Work Experience &amp; Career Trajectory</h1>
         <p class="section-description">
           3+ years administering enterprise Windows environments, identity services, endpoint hardening, cloud migration workflows, and SLA-driven incident resolution.
@@ -151,9 +157,9 @@
 
       <!-- Interactive Filter Tabs -->
       <div class="filter-tabs" data-filter-group=".timeline-item">
-        <button type="button" class="filter-tab active" data-filter="all">All Roles (5)</button>
-        <button type="button" class="filter-tab" data-filter="cloud-it">Cloud &amp; IT Support (3)</button>
-        <button type="button" class="filter-tab" data-filter="process-data">Prior Non-IT (2)</button>
+        <button type="button" class="filter-tab active" aria-pressed="true" data-filter="all">All Roles (5)</button>
+        <button type="button" class="filter-tab" aria-pressed="false" data-filter="cloud-it">Cloud &amp; IT Support (3)</button>
+        <button type="button" class="filter-tab" aria-pressed="false" data-filter="process-data">Prior Non-IT (2)</button>
       </div>
 
       <!-- Timeline Container -->
@@ -336,7 +342,7 @@
       </div>
 
       <!-- Quick CTA -->
-      <div style="text-align: center; margin-top: 48px;">
+      <div class="section-more">
         <a href="assets/docs/Maaz_Solkar_Cloud_Operations_Resume.pdf" download class="btn btn-primary btn-lg">
           <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
           <span>Download Resume (PDF)</span>
@@ -374,7 +380,7 @@
             <li><a href="skills.html" class="footer-link">Skills Matrix</a></li>
             <li><a href="resume.html" class="footer-link">Resume</a></li>
             <li><a href="assets/docs/Maaz_Solkar_Cloud_Operations_Resume.pdf" download class="footer-link">Download Resume (PDF)</a></li>
-            <li><a href="https://linkedin.com/in/maaz-solkar" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn Profile ↗</a></li>
+            <li><a href="https://linkedin.com/in/maaz-solkar" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn Profile</a></li>
           </ul>
         </div>
 
@@ -384,7 +390,7 @@
             <li><a href="tel:+918007694048" class="footer-link">+91 8007694048</a></li>
             <li><a href="mailto:solkarmaaz9@gmail.com" class="footer-link">solkarmaaz9@gmail.com</a></li>
             <li><a href="https://maazsolkar.github.io" class="footer-link">https://maazsolkar.github.io</a></li>
-            <li><a href="contact.html" class="footer-link">Send Message →</a></li>
+            <li><a href="contact.html" class="footer-link">Send Message</a></li>
           </ul>
         </div>
       </div>

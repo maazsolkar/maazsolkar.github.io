@@ -30,6 +30,10 @@
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/images/logo.png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <!-- Apply the saved theme before first paint -->
+  <script>try { if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}</script>
+
+  <!-- Stylesheets -->
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/print.css" media="print">
@@ -101,7 +105,7 @@
           <span>Resume PDF</span>
         </a>
 
-        <button class="mobile-toggle" type="button" aria-label="Open Navigation Menu" aria-expanded="false">
+        <button class="mobile-toggle" type="button" aria-controls="mobileDrawer" aria-label="Open Navigation Menu" aria-expanded="false">
           <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
@@ -110,7 +114,10 @@
 
   <!-- Mobile Drawer -->
   <div class="mobile-drawer-backdrop" aria-hidden="true"></div>
-  <aside class="mobile-drawer" aria-label="Mobile Navigation Drawer">
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation Drawer" inert>
+    <button type="button" class="mobile-drawer-close" aria-label="Close menu">
+      <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
     <div style="margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border-subtle);">
       <div style="font-weight: 800; font-size: 1.1rem; color: var(--text-primary);">Maaz Solkar</div>
       <div style="font-size: 0.8rem; color: var(--text-accent);">https://maazsolkar.github.io</div>
@@ -131,20 +138,25 @@
     <div class="container">
       
       <div class="section-header">
-        <span class="section-eyebrow">Competency Matrix</span>
         <h1 class="section-title">Technical Skills &amp; Cloud Certifications</h1>
         <p class="section-description">
           Core competencies for <strong>Cloud Support Engineer, Cloud Operations, and System Administrator</strong> roles across 3+ years of enterprise IT experience.
         </p>
 
         <!-- Live Skill Search Bar -->
-        <div style="max-width: 540px; margin: 24px auto 0 auto; position: relative;">
+        <div style="max-width: 540px; margin: 24px 0 0; position: relative;">
           <svg width="17" height="17" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none;">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
           </svg>
           <input type="text" id="skillSearchInput" class="form-control" style="padding-left: 42px;" placeholder="Filter skills (AWS, Intune, Zscaler, CrowdStrike, VMware, Bash)..." aria-label="Search technical skills">
         </div>
       </div>
+
+      <p class="skill-empty" id="skillEmpty" hidden>
+        <span id="skillEmptyText"></span>
+        <button type="button" class="btn btn-secondary btn-sm" id="skillClear">Clear search</button>
+      </p>
+      <p class="sr-only" id="skillStatus" role="status"></p>
 
       <!-- Skills Matrix Grid (6 Categories) -->
       <div class="skills-container">
@@ -157,7 +169,7 @@
             </div>
             <h2 class="skill-category-title">Cloud &amp; Migration</h2>
           </div>
-          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 14px;">
+          <p>
             AWS, Azure (AZ-900), Google Cloud, and bidirectional identity/server migration support.
           </p>
           <div class="skill-pill-list">
@@ -176,12 +188,12 @@
         <!-- 2. Identity & Endpoint -->
         <div class="skill-category-card">
           <div class="skill-category-header">
-            <div class="skill-category-icon icon-teal">
+            <div class="skill-category-icon">
               <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
             </div>
             <h2 class="skill-category-title">Identity &amp; Endpoint</h2>
           </div>
-          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 14px;">
+          <p>
             Directory lifecycle, Intune endpoint hardening, Microsoft 365, and EDR triage.
           </p>
           <div class="skill-pill-list">
@@ -198,12 +210,12 @@
         <!-- 3. Linux & Virtualization -->
         <div class="skill-category-card">
           <div class="skill-category-header">
-            <div class="skill-category-icon icon-azure">
+            <div class="skill-category-icon">
               <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" /></svg>
             </div>
             <h2 class="skill-category-title">Linux &amp; Virtualization</h2>
           </div>
-          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 14px;">
+          <p>
             Ubuntu/Debian administration, systemd service/timer orchestration, and VMware lab testing.
           </p>
           <div class="skill-pill-list">
@@ -221,12 +233,12 @@
         <!-- 4. Networking & Secure Access -->
         <div class="skill-category-card">
           <div class="skill-category-header">
-            <div class="skill-category-icon icon-amber">
+            <div class="skill-category-icon">
               <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" /></svg>
             </div>
             <h2 class="skill-category-title">Networking &amp; Secure Access</h2>
           </div>
-          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 14px;">
+          <p>
             Core TCP/IP diagnostics, Zero Trust remote access, Zscaler policies, and VPN connectivity.
           </p>
           <div class="skill-pill-list">
@@ -243,12 +255,12 @@
         <!-- 5. ITSM, Remote Support & Ops -->
         <div class="skill-category-card">
           <div class="skill-category-header">
-            <div class="skill-category-icon icon-sky">
+            <div class="skill-category-icon">
               <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" /></svg>
             </div>
             <h2 class="skill-category-title">ITSM, Remote Support &amp; Ops</h2>
           </div>
-          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 14px;">
+          <p>
             Enterprise ticketing, remote endpoint management, patch coordination, and SLA adherence.
           </p>
           <div class="skill-pill-list">
@@ -266,12 +278,12 @@
         <!-- 6. Scripting & Tools -->
         <div class="skill-category-card">
           <div class="skill-category-header">
-            <div class="skill-category-icon icon-slate">
+            <div class="skill-category-icon">
               <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
             </div>
             <h2 class="skill-category-title">Scripting &amp; Tools</h2>
           </div>
-          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 14px;">
+          <p>
             Automation scripting, Git post-commit hooks, version control, and REST API integration.
           </p>
           <div class="skill-pill-list">
@@ -289,7 +301,6 @@
       <!-- CERTIFICATIONS & TRAINING SHOWCASE -->
       <section style="margin-top: 60px;">
         <div class="section-header">
-          <span class="section-eyebrow">Cloud Credentials</span>
           <h2 class="section-title">Certifications &amp; Technical Training</h2>
           <p class="section-description">Formal certifications and comprehensive hands-on coursework.</p>
         </div>
@@ -310,7 +321,7 @@
               <p class="cert-desc">
                 Core topics: cloud concepts (IaaS/PaaS/SaaS, shared responsibility), Azure architecture &amp; core services (compute, networking, storage, Virtual Machines, VNets), identity, access &amp; security (Microsoft Entra ID, RBAC, Zero Trust), and governance/cost management (Azure Policy, resource locks, budgets, SLAs).
               </p>
-              <p style="margin: 12px 0 0;"><a href="https://learn.microsoft.com/api/credentials/share/en-us/MaazSolkar-7051/5BE0D6EB73023EF1?sharingId" target="_blank" rel="noopener noreferrer" style="font-weight: 600;">Verify on Microsoft Learn ↗</a></p>
+              <p style="margin: 12px 0 0;"><a href="https://learn.microsoft.com/api/credentials/share/en-us/MaazSolkar-7051/5BE0D6EB73023EF1?sharingId" target="_blank" rel="noopener noreferrer" style="font-weight: 600;">Verify on Microsoft Learn</a></p>
             </div>
           </div>
 
@@ -335,7 +346,7 @@
       </section>
 
       <!-- Download CTA -->
-      <div style="text-align: center; margin-top: 50px;">
+      <div class="section-more">
         <a href="assets/docs/Maaz_Solkar_Cloud_Operations_Resume.pdf" download class="btn btn-primary btn-lg">
           <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
           <span>Download Resume (PDF)</span>
@@ -373,7 +384,7 @@
             <li><a href="skills.html" class="footer-link">Skills Matrix</a></li>
             <li><a href="resume.html" class="footer-link">Resume</a></li>
             <li><a href="assets/docs/Maaz_Solkar_Cloud_Operations_Resume.pdf" download class="footer-link">Download Resume (PDF)</a></li>
-            <li><a href="https://linkedin.com/in/maaz-solkar" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn Profile ↗</a></li>
+            <li><a href="https://linkedin.com/in/maaz-solkar" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn Profile</a></li>
           </ul>
         </div>
 
@@ -383,7 +394,7 @@
             <li><a href="tel:+918007694048" class="footer-link">+91 8007694048</a></li>
             <li><a href="mailto:solkarmaaz9@gmail.com" class="footer-link">solkarmaaz9@gmail.com</a></li>
             <li><a href="https://maazsolkar.github.io" class="footer-link">https://maazsolkar.github.io</a></li>
-            <li><a href="contact.html" class="footer-link">Send Message →</a></li>
+            <li><a href="contact.html" class="footer-link">Send Message</a></li>
           </ul>
         </div>
       </div>

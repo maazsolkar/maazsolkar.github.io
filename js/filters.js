@@ -17,8 +17,10 @@
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
         // Toggle active state on buttons
-        tabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
+        tabs.forEach(t => {
+          t.classList.toggle('active', t === tab);
+          t.setAttribute('aria-pressed', String(t === tab));
+        });
 
         const filterValue = tab.getAttribute('data-filter');
 
@@ -44,29 +46,37 @@
   // Skills live search
   const skillSearchInput = document.getElementById('skillSearchInput');
   if (skillSearchInput) {
-    skillSearchInput.addEventListener('input', (e) => {
-      const query = e.target.value.toLowerCase().trim();
-      const skillPills = document.querySelectorAll('.skill-pill');
-      const skillCards = document.querySelectorAll('.skill-category-card');
+    const cards = document.querySelectorAll('.skill-category-card');
+    const empty = document.getElementById('skillEmpty');
+    const emptyText = document.getElementById('skillEmptyText');
+    const status = document.getElementById('skillStatus');
 
-      skillPills.forEach(pill => {
-        const text = pill.textContent.toLowerCase();
-        if (!query || text.includes(query)) {
-          pill.style.display = '';
-        } else {
-          pill.style.display = 'none';
-        }
+    const runSearch = () => {
+      const typed = skillSearchInput.value.trim();
+      const query = typed.toLowerCase();
+      let matches = 0;
+
+      cards.forEach(card => {
+        let inCard = 0;
+        card.querySelectorAll('.skill-pill').forEach(pill => {
+          const match = !query || pill.textContent.toLowerCase().includes(query);
+          pill.hidden = !match;
+          if (match) inCard += 1;
+        });
+        card.hidden = inCard === 0;
+        matches += inCard;
       });
 
-      // Show/hide parent cards if all pills are hidden
-      skillCards.forEach(card => {
-        const visiblePills = card.querySelectorAll('.skill-pill:not([style*="display: none"])');
-        if (visiblePills.length === 0 && query) {
-          card.style.opacity = '0.35';
-        } else {
-          card.style.opacity = '1';
-        }
-      });
+      empty.hidden = matches > 0;
+      emptyText.textContent = matches > 0 ? '' : `No skill here matches “${typed}”.`;
+      status.textContent = !query ? '' : matches > 0 ? `${matches} matching skills` : emptyText.textContent;
+    };
+
+    skillSearchInput.addEventListener('input', runSearch);
+    document.getElementById('skillClear').addEventListener('click', () => {
+      skillSearchInput.value = '';
+      runSearch();
+      skillSearchInput.focus();
     });
   }
 
