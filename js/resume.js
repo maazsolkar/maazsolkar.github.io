@@ -54,6 +54,7 @@ CERTIFICATIONS & TECHNICAL TRAINING:
 - AWS Solutions Architect – Associate Training — Attari Classes (coursework & labs completed; not certified). Covered multi-AZ VPC design, NAT gateways, IAM least privilege, S3 lifecycle, EC2 Auto Scaling, RDS failover, and CloudWatch.
 
 EDUCATION:
+- LLB coursework (not completed) | A.K.K. New Law Academy, Pune | 2021 - 2023
 - B.E., Chemical Engineering | MGM's Jawaharlal Nehru Engineering College, Aurangabad | 2012 - 2016
 - Post Graduate Diploma, Process Engineering | Suvidya Institute of Technology | 2016
 - Diploma, Plastic & Polymer Engineering | Institute of Petrochemical Engineering, Lonere | 2009 - 2012
