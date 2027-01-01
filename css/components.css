@@ -1074,7 +1074,7 @@
 
 
 /* ==========================================
-   8. ATS RESUME HUB & INTERACTIVE MATCHER
+   8. RESUME PAGE
    ========================================== */
 .ats-hero-box {
   background: var(--bg-secondary);
@@ -1093,104 +1093,13 @@
   gap: 20px;
 }
 
-.ats-score-badge {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.ats-score-circle {
-  width: 66px;
-  height: 66px;
-  border-radius: 50%;
-  background: var(--color-success-light);
-  border: 2.5px solid var(--color-success);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-display);
-  font-variant-numeric: tabular-nums;
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: var(--color-success);
-  flex-shrink: 0;
-}
-.ats-score-text h1,
-.ats-score-text h4 {
-  font-size: 1.25rem;
+.resume-intro h1 {
+  font-size: 1.35rem;
   margin-bottom: 4px;
 }
-.ats-score-text p {
+.resume-intro p {
   font-size: 0.9rem;
-  max-width: 52ch;
   margin: 0;
-}
-
-/* Interactive Job Description Matcher */
-.matcher-container {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-medium);
-  border-radius: var(--radius-lg);
-  padding: 28px;
-  margin-bottom: 36px;
-  box-shadow: var(--shadow-sm);
-}
-
-.matcher-input-group {
-  margin-top: 16px;
-  margin-bottom: 16px;
-}
-.matcher-textarea {
-  width: 100%;
-  min-height: 120px;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-medium);
-  border-radius: var(--radius-md);
-  padding: 14px;
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  font-size: 0.94rem;
-  line-height: 1.55;
-  resize: vertical;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-}
-.matcher-textarea::placeholder {
-  color: var(--text-muted);
-}
-.matcher-textarea:focus {
-  outline: none;
-  border-color: var(--color-accent);
-  box-shadow: 0 0 0 3px var(--color-primary-light);
-}
-
-.matcher-results {
-  margin-top: 20px;
-  padding: 20px;
-  background: var(--bg-tertiary);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-medium);
-  display: none;
-}
-.matcher-results.active {
-  display: block;
-}
-
-.matcher-bar-track {
-  width: 100%;
-  height: 8px;
-  background: var(--bg-secondary);
-  border-radius: var(--radius-full);
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  margin: 10px 0 18px 0;
-}
-.matcher-bar-fill {
-  height: 100%;
-  background: var(--color-primary);
-  border-radius: var(--radius-full);
-  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-}
-[data-theme="dark"] .matcher-bar-fill {
-  background: var(--color-accent);
 }
 
 /* ATS Resume Content View */
@@ -1505,19 +1414,6 @@
 }
 @media (max-width: 720px) {
   .faq-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.ats-checklist-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-}
-@media (max-width: 720px) {
-  .ats-checklist-grid {
     grid-template-columns: 1fr;
   }
 }
