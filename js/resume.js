@@ -8,7 +8,7 @@
 
   // Plain Text Version of the resume
   const PLAIN_TEXT_RESUME = `MAAZ SOLKAR
-CLOUD SUPPORT ENGINEER | CLOUD OPERATIONS ENGINEER | SYSTEMS & INFRASTRUCTURE ADMINISTRATOR
+DESKTOP SUPPORT ENGINEER L2 | TARGETING CLOUD SUPPORT & CLOUD OPERATIONS ROLES
 Pune, India (Open to Mumbai, Hyderabad & Remote) | +91 8007694048 | solkarmaaz9@gmail.com | maazsolkar.github.io | linkedin.com/in/maaz-solkar
 
 PROFESSIONAL SUMMARY:
